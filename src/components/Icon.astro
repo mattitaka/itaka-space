@@ -26,11 +26,15 @@ import plane from 'lucide-static/icons/plane.svg?raw';
 import fileDown from 'lucide-static/icons/file-down.svg?raw';
 import sun from 'lucide-static/icons/sun.svg?raw';
 import moon from 'lucide-static/icons/moon.svg?raw';
+// Lucide non include più i marchi: stesse icone a linea delle versioni precedenti (ISC).
+const line = (body: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const instagram = line('<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>');
+const youtube = line('<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>');
 
 const icons: Record<string, string> = {
   megaphone, 'heart-handshake': heartHandshake, leaf, lightbulb, calendar, 'map-pin': mapPin, users, handshake,
   globe, building, mail, 'at-sign': atSign, phone, landmark, heart, 'door-open': doorOpen, 'search-check': searchCheck,
-  map, 'shield-check': shieldCheck, sparkles, wallet, flag, plane, 'file-down': fileDown, sun, moon,
+  map, 'shield-check': shieldCheck, sparkles, wallet, flag, plane, 'file-down': fileDown, sun, moon, instagram, youtube,
 };
 interface Props { name: string; class?: string }
 const { name, class: cls = 'icon' } = Astro.props;

@@ -1,6 +1,12 @@
 // Metti DRAFT a false quando i testi sono verificati: sparisce la barra "versione di prova".
 export const DRAFT = false;
 
+// Profili social: compaiono nel piè di pagina e nella pagina Contatti.
+export const SOCIAL = {
+  instagram: 'https://www.instagram.com/itaka_aps/',
+  youtube: 'https://www.youtube.com/@itaka_aps',
+};
+
 // Indirizzo del Google Form per la domanda di ammissione, nella forma
 // https://docs.google.com/forms/d/e/.../viewform?embedded=true
 // Finché è vuoto, la pagina Partecipa mostra l'invito a scrivere a ciao@itaka.space.

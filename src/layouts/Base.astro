@@ -1,13 +1,15 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import '../styles/extra.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Logo from '../components/Logo.astro';
 import { ui, type Lang, type RouteKey } from '../i18n/ui';
 import { t } from '../data';
-import { DRAFT } from '../site';
-interface Props { lang: Lang; title?: string; description?: string; current?: RouteKey; alternate: string }
-const { lang, title, description, current, alternate } = Astro.props;
+import { DRAFT, SOCIAL } from '../site';
+interface Props { lang: Lang; title?: string; description?: string; current?: RouteKey; alternate: string; intro?: boolean }
+const { lang, title, description, current, alternate, intro = false } = Astro.props;
 const s = ui[lang];
 const fullTitle = title ? `${title} · ItaKA APS` : `ItaKA APS · ${t(lang).home.title.replace(/\.$/, '')}`;
 const ogImage = new URL('/og.png', Astro.site);
@@ -25,7 +27,7 @@ const orgLd = {
   taxID: '90151290567',
   address: { '@type': 'PostalAddress', streetAddress: 'Strada Canepina Soriano 18', postalCode: '01030', addressLocality: 'Canepina', addressRegion: 'VT', addressCountry: 'IT' },
   areaServed: 'Tuscia, Italia',
-  sameAs: ['https://instagram.com/itaka_aps'],
+  sameAs: [SOCIAL.instagram, SOCIAL.youtube],
 };
 const desc = description ?? t(lang).meta.description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -65,11 +67,67 @@ const altUrl = new URL(alternate, Astro.site);
     {DRAFT && (
       <div class="draftbar"><div class="wrap">{lang === 'it' ? 'Versione di prova.' : 'Preview version.'} {s.verifyLegend}</div></div>
     )}
-    <Header lang={lang} current={current} alternate={alternate} />
+    {intro ? (
+      <div class="intro-pin" data-intro-pin><Header lang={lang} current={current} alternate={alternate} /></div>
+    ) : (
+      <Header lang={lang} current={current} alternate={alternate} />
+    )}
+    {intro && (
+      <>
+        <div class="intro-logo" data-intro-logo aria-hidden="true"><Logo title="ITAKA" /></div>
+        <div class="intro-cue" data-intro-cue aria-hidden="true"></div>
+      </>
+    )}
     <main id="main" class="wrap">
       <slot />
     </main>
     <Footer lang={lang} />
+    {intro && (
+      <script is:inline>
+        // Introduzione della home: il logotipo grande sale nell'intestazione, poi compare lo slogan.
+        // Senza JavaScript o con "riduci movimento" la pagina resta com'è, senza introduzione.
+        (function () {
+          var root = document.documentElement;
+          if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var pin = document.querySelector('[data-intro-pin]');
+          var big = document.querySelector('[data-intro-logo]');
+          var cue = document.querySelector('[data-intro-cue]');
+          var hero = document.querySelector('[data-intro-hero]');
+          var target = pin && pin.querySelector('.logo svg');
+          if (!pin || !big || !hero || !target) return;
+          root.classList.add('intro-on');
+          var H = 0, T = 1, bw = 0, queued = false;
+          var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+          var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+          function layout() {
+            H = pin.querySelector('.site-header').offsetHeight;
+            T = Math.round(window.innerHeight * 0.65);
+            bw = Math.min(window.innerWidth * 0.86, 1100);
+            big.style.width = bw + 'px';
+            root.style.setProperty('--intro-h', H + 'px');
+            root.style.setProperty('--intro-t', T + 'px');
+            update();
+          }
+          function update() {
+            queued = false;
+            var p = clamp(window.scrollY / T);
+            var e = ease(clamp(p / 0.7));
+            var r = target.getBoundingClientRect();
+            var bh = bw * 155 / 660, bx = (window.innerWidth - bw) / 2, by = H + (window.innerHeight - H - bh) / 2;
+            var s = 1 + (r.width / bw - 1) * e, x = bx + (r.left - bx) * e, y = by + (r.top - by) * e;
+            big.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+            root.classList.toggle('intro-done', e >= 1);
+            hero.style.opacity = clamp((p - 0.45) / 0.4).toFixed(3);
+            if (cue) cue.style.opacity = (1 - clamp(p / 0.15)).toFixed(3);
+          }
+          function onScroll() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', layout);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+          layout();
+        })();
+      </script>
+    )}
     <script is:inline>
       (function () {
         if (window.__itakaTheme) return; window.__itakaTheme = true;

@@ -1,0 +1,20 @@
+---
+// Pulsanti verso i profili social: solo icona (con etichetta per i lettori di schermo) o icona e nome.
+import Icon from './Icon.astro';
+import { SOCIAL } from '../site';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; class?: string; withNames?: boolean }
+const { lang, class: cls = '', withNames = false } = Astro.props;
+const s = ui[lang];
+const items = [
+  { key: 'instagram', name: 'Instagram', href: SOCIAL.instagram, label: s.instagramLabel },
+  { key: 'youtube', name: 'YouTube', href: SOCIAL.youtube, label: s.youtubeLabel },
+];
+---
+<ul class={`social ${cls}`.trim()}>
+  {items.map((i) => (
+    <li>{withNames
+      ? <a class="pill named-pill" href={i.href} rel="me noopener" title={i.label}><Icon name={i.key} class="icon" /><span>{i.name}</span></a>
+      : <a class="pill icon-pill" href={i.href} rel="me noopener" aria-label={i.label} title={i.label}><Icon name={i.key} class="icon" /></a>}</li>
+  ))}
+</ul>

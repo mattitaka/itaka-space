@@ -12,8 +12,8 @@ const c = t(lang).home;
 const other: Lang = lang === 'it' ? 'en' : 'it';
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
-<Base lang={lang} current="home" alternate={routes[other].home}>
-  <section class="hero">
+<Base lang={lang} current="home" alternate={routes[other].home} intro>
+  <section class="hero" data-intro-hero>
     <h1 class="display">{c.title}</h1>
     <Journey from={c.journeyFrom} to={c.journeyTo} />
     <p class="lead">{c.subtitle}</p>

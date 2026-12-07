@@ -1,13 +1,38 @@
 ---
-// L'andata e il ritorno: dalla Tuscia all'Europa in linea retta, poi indietro lungo una curva,
-// come il piede della A nel logotipo.
+// L'infinito tra Tuscia ed Europa: una lemniscata di Bernoulli i cui fuochi cadono
+// esattamente sui due luoghi. Il pianeta la percorre all'infinito lasciando una scia.
 interface Props { from: string; to: string }
 const { from, to } = Astro.props;
+
+// Fuochi in (300,180) e (700,180): semiasse a = 200·√2.
+const A = 200 * Math.SQRT2, N = 96;
+const pts = Array.from({ length: N }, (_, i) => {
+  const t = Math.PI + (2 * Math.PI * i) / N, s = Math.sin(t), c = Math.cos(t), q = 1 + s * s;
+  return [500 + (A * c) / q, 180 + (A * s * c) / q];
+});
+// Catmull-Rom chiusa -> curve di Bézier cubiche (nessun tratto rettilineo).
+const f = (v: number) => v.toFixed(1);
+let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+for (let i = 0; i < N; i++) {
+  const p0 = pts[(i - 1 + N) % N], p1 = pts[i], p2 = pts[(i + 1) % N], p3 = pts[(i + 2) % N];
+  d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+}
+d += 'Z';
+const dur = '9s';
 ---
-<svg class="journey" viewBox="0 0 1000 170" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <path class="route" pathLength="1" d="M 40 70 H 960 Q 500 230 40 70" />
-  <circle class="stop" cx="40" cy="70" />
-  <text class="place" x="40" y="40">{from}</text>
-  <circle class="stop far" cx="960" cy="70" />
-  <text class="place far" x="960" y="40" text-anchor="end">{to}</text>
+<svg class="infinity" viewBox="206 62 588 268" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <path id="itaka-orbit" class="orbit orbit-base" pathLength="1" d={d} />
+  <path class="orbit orbit-trail" pathLength="1" d={d} stroke-dasharray="0.3 0.7" stroke-dashoffset="0.3">
+    <animate attributeName="stroke-dashoffset" from="0.3" to="-0.7" dur={dur} repeatCount="indefinite" />
+  </path>
+  <circle class="focus" cx="300" cy="180" />
+  <circle class="focus" cx="700" cy="180" />
+  <circle class="planet moving" r="8">
+    <animateMotion dur={dur} repeatCount="indefinite" calcMode="linear" keyPoints="0;1" keyTimes="0;1">
+      <mpath href="#itaka-orbit" />
+    </animateMotion>
+  </circle>
+  <circle class="planet still" r="8" cx={f(pts[0][0])} cy={f(pts[0][1])} />
+  <text class="label" x="300" y="318" text-anchor="middle">{from}</text>
+  <text class="label" x="700" y="318" text-anchor="middle">{to}</text>
 </svg>

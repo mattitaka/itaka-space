@@ -1,0 +1,41 @@
+/* Aggiunte di dicembre 2026: infinito nella home, pulsanti social, introduzione col logotipo. */
+
+/* infinito tra Tuscia ed Europa */
+.infinity { color: var(--ink); width: 100%; max-width: 40rem; height: auto; display: block; }
+.infinity .orbit { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.infinity .orbit-base { opacity: 0.18; }
+.infinity .focus, .infinity .planet { fill: currentColor; }
+.infinity .focus { r: 4px; }
+.infinity .label { fill: currentColor; font-family: inherit; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.infinity .still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .infinity .orbit-trail, .infinity .moving { display: none; }
+  .infinity .orbit-base { opacity: 1; }
+  .infinity .still { display: inline; }
+}
+@media (max-width: 640px) {
+  .infinity .orbit { stroke-width: 3.5; }
+  .infinity .label { font-size: 26px; }
+  .infinity .focus { r: 6px; }
+}
+
+/* pulsanti social */
+.social { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.6rem; }
+.icon-pill { padding: 0; width: 2.3rem; min-width: 2.3rem; }
+.icon-pill .icon, .named-pill .icon { width: 1.1rem; height: 1.1rem; stroke-width: 2; }
+.named-pill { gap: 0.5rem; padding: 0 1rem 0 0.8rem; letter-spacing: 0.02em; text-transform: none; font-weight: 500; }
+.site-footer ul { align-content: start; }
+.site-footer ul.social { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.site-footer .social-title { margin-top: 1.5rem; margin-bottom: 0.6rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #ffffff; }
+.site-footer .pill { border-color: #ffffff; color: #ffffff; }
+.site-footer .pill:hover { background: #ffffff; color: #101923; }
+
+/* introduzione della home (attiva solo con JavaScript e senza "riduci movimento") */
+.intro-logo, .intro-cue { display: none; }
+.intro-on .intro-pin { height: calc(var(--intro-h) + var(--intro-t)); }
+.intro-on .intro-pin .site-header { position: sticky; top: 0; z-index: 30; background: var(--paper); }
+.intro-on:not(.intro-done) .site-header .logo { opacity: 0; }
+.intro-on .intro-logo { display: block; position: fixed; top: 0; left: 0; z-index: 35; color: var(--ink); transform-origin: 0 0; pointer-events: none; will-change: transform; }
+.intro-on .intro-logo svg { width: 100%; height: auto; }
+.intro-on.intro-done .intro-logo { visibility: hidden; }
+.intro-on .intro-cue { display: block; position: fixed; left: 50%; bottom: 2rem; width: 0.9rem; height: 0.9rem; margin-left: -0.45rem; border-right: var(--stroke) solid var(--ink); border-bottom: var(--stroke) solid var(--ink); transform: rotate(45deg); z-index: 20; pointer-events: none; }
