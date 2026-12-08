@@ -105,7 +105,7 @@ export const it = {
       // Toolkit sfogliabile: immagini delle pagine generate dal PDF (public/img/progetti/heart/toolkit). Capitoli = pagine del PDF.
       flipbook: {
         pdf: "/documenti/HEART_toolkit.pdf", base: "/img/progetti/heart/toolkit/pagina-", pages: 44, width: 1100, height: 1559,
-        title: "4 pieces of HEART", docLang: "en",
+        title: "4 pieces of HEART toolkit", docLang: "en",
         chapters: [["Contents", 2], ["Introduction", 3], ["Foundations", 7], ["Playing safely", 11], ["Listen first", 16], ["Played at HEART", 17], ["Crafting a reality · the games", 23], ["Crafting a reality · design", 36], ["Games behind this toolkit", 42], ["Credits and references", 43]],
       },
       downloads: [
@@ -173,7 +173,7 @@ export const it = {
         { i: "sparkles", k: "Cosa", v: "Corsi e job shadowing su innovazione digitale, intelligenza artificiale e teatro nell’educazione." },
         { i: "map-pin", k: "Dove", v: "Repubblica Ceca, Germania, Grecia, Slovacchia e Spagna." },
         { i: "calendar", k: "Quando", v: "Giugno 2025 – novembre 2026." },
-        { i: "users", k: "Chi", v: "21 associati, in sei flussi di mobilità." },
+        { i: "users", k: "Chi", v: "21 associati, 24 mobilità individuali in sei flussi." },
         { i: "lightbulb", k: "Cosa ne è uscito", v: "Gamification, strumenti digitali e IA, Teatro dell’Oppresso: oggi fanno parte dei nostri laboratori di alfabetizzazione digitale e di teatro." },
       ],
       story: [
@@ -194,8 +194,8 @@ export const it = {
         { place: "Berlino", country: "Germania", type: "Job shadowing", dates: "17–24 settembre 2026", host: "LAFT Berlin, l’associazione regionale delle arti performative indipendenti", topic: "Teatro dell’Oppresso con il metodo KURINGA, teatro-danza, improvvisazione, teatro di comunità e gruppi teatrali di anziani.", people: "7 persone" },
         { place: "Praga", country: "Repubblica Ceca", type: "Corso", dates: "5–10 ottobre 2026", host: "Europass Teacher Academy", topic: "Arteterapia, musicoterapia e danzaterapia per una classe inclusiva.", people: "3 persone" },
         { place: "Atene", country: "Grecia", type: "Corso", dates: "19–24 ottobre 2026", host: "Europass Teacher Academy", topic: "Creare contenuti didattici con l’intelligenza artificiale.", people: "3 persone" },
-        { place: "Bilbao", country: "Spagna", type: "Job shadowing", dates: "26–30 ottobre 2026", host: "Centro San Luis", topic: "Il modello basco ETHAZI di apprendimento per sfide, con gamification, realtà estesa, stampa 3D, robotica, podcast e un progetto sul benessere degli studenti.", people: "8 persone" },
-        { place: "Bilbao", country: "Spagna", type: "Corso", dates: "Ottobre 2026", host: "", topic: "Gamification e game design nella didattica.", people: "4 persone" },
+        { place: "Bilbao", country: "Spagna", type: "Job shadowing", dates: "26–30 ottobre 2026", host: "Centro San Luis", topic: "Come funziona il modello basco ETHAZI di apprendimento per sfide, con gamification, realtà estesa, stampa 3D, robotica, podcast e un progetto sul benessere degli studenti.", people: "5 persone" },
+        { place: "Bilbao", country: "Spagna", type: "Corso", dates: "Ottobre 2026, nella stessa settimana del job shadowing", host: "", topic: "Gamification e game design nella didattica.", people: "3 persone" },
       ],
       storyAfter: [
         { label: "Cosa è nato dopo", paras: [
