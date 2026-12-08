@@ -33,10 +33,6 @@ const other: Lang = lang === 'it' ? 'en' : 'it';
     </ul>
   </section>
   <section class="section">
-    <h2 class="heading">{c.membersLabel}</h2>
-    <ul class="members">{c.members.map((m) => <li>{m}</li>)}</ul>
-  </section>
-  <section class="section">
     <p class="title">{c.closing}</p>
     <p><a class="btn" href={routes[lang].join}>{t(lang).home.ctaPrimary}</a></p>
   </section>
