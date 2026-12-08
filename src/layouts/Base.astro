@@ -76,7 +76,7 @@ const altUrl = new URL(alternate, Astro.site);
     {intro && (
       <>
         <div class="intro-logo" data-intro-logo aria-hidden="true"><Logo title="ITAKA" /></div>
-        <div class="intro-cue" data-intro-cue aria-hidden="true"></div>
+        <button type="button" class="intro-cue" data-intro-cue aria-label={lang === 'it' ? 'Scorri per continuare' : 'Scroll to continue'} title={lang === 'it' ? 'Scorri per continuare' : 'Scroll to continue'}><span aria-hidden="true"></span></button>
       </>
     )}
     <main id="main" class="wrap">
@@ -119,9 +119,10 @@ const altUrl = new URL(alternate, Astro.site);
             big.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
             root.classList.toggle('intro-done', e >= 1);
             hero.style.opacity = clamp((p - 0.45) / 0.4).toFixed(3);
-            if (cue) cue.style.opacity = (1 - clamp(p / 0.15)).toFixed(3);
+            if (cue) { cue.style.opacity = (1 - clamp(p / 0.15)).toFixed(3); cue.style.visibility = p >= 0.15 ? 'hidden' : 'visible'; }
           }
           function onScroll() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+          if (cue) cue.addEventListener('click', function () { window.scrollTo({ top: T, behavior: 'smooth' }); });
           window.addEventListener('scroll', onScroll, { passive: true });
           window.addEventListener('resize', layout);
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
