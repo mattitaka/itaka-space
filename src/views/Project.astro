@@ -4,6 +4,7 @@ import EmblemaUE from '../components/EmblemaUE.astro';
 import Icon from '../components/Icon.astro';
 import YouTube from '../components/YouTube.astro';
 import Gallery, { type GalleryItem } from '../components/Gallery.astro';
+import PartnerGrid from '../components/PartnerGrid.astro';
 import { rich, routes, type Lang } from '../i18n/ui';
 import { t } from '../data';
 interface Props { lang: Lang; project: 'heart' | 'fot' | 'edit' }
@@ -25,6 +26,9 @@ const gallery: GalleryItem[] = galleries[`../data/gallerie/${project}.json`] ?? 
 const results: string | undefined = (p as any).results;
 // Racconto del progetto, a sezioni (titolo e paragrafi), dagli infopack e dalle candidature.
 const story: { label: string; paras: string[] }[] = (p as any).story ?? [];
+// Realtà del territorio che hanno collaborato al progetto: [nome, descrizione, '', logo, sito].
+const local: string[][] = (p as any).local ?? [];
+const localTitle: string | undefined = (p as any).localTitle;
 ---
 <Base lang={lang} title={p.name} current={project} alternate={routes[other][project]} description={p.lead} theme={project}>
   <header class="page-head">
@@ -52,6 +56,12 @@ const story: { label: string; paras: string[] }[] = (p as any).story ?? [];
       <div class="prose">{sec.paras.map((para) => <p set:html={rich(para)} />)}</div>
     </section>
   ))}
+  {local.length > 0 && (
+    <section class="section">
+      <h2 class="heading">{localTitle}</h2>
+      <div style="grid-column: 1 / -1"><PartnerGrid rows={local} lang={lang} /></div>
+    </section>
+  )}
   {(videos.length > 0 || gallery.length > 0) && (
     <section class="section">
       <h2 class="heading">{lang === 'it' ? 'Immagini e video' : 'Photos and videos'}</h2>

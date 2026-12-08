@@ -96,6 +96,11 @@ export const it = {
           "Il toolkit «4 pieces of HEART»: cinque giochi di ruolo, quattro delle squadre partner e uno nostro, con gli esercizi e gli strumenti per giocare in sicurezza. È pensato per chi facilita gruppi di giovani, anche senza esperienza. È in inglese, gratuito, con licenza Creative Commons: lo trovi qui sotto.",
         ] },
       ],
+      localTitle: "Con noi a Viterbo",
+      local: [
+        ["La Tana degli Orchi", "Associazione culturale ludica", "", "/img/partner/tana-degli-orchi.png", "https://www.latanadegliorchi.it/"],
+        ["Il Cosmonauta", "Circolo Arci", "", "/img/partner/il-cosmonauta.png", "https://www.facebook.com/ilcosmonauta"],
+      ],
       downloads: [
         { title: "Toolkit · 4 pieces of HEART", lang: "en", text: "Five role-playing games, four by the partner teams and one by ItaKA, with the exercises and safety tools to run them. For anyone who facilitates groups of young people. No experience needed. Creative Commons BY-SA 4.0: use it, adapt it, share it, credit the source.", label: "Download the toolkit", meta: "PDF, 44 pages, 0.7 MB", href: "/documenti/HEART_toolkit.pdf" },
         { title: "Infopack del corso", lang: "it", text: "Il pacchetto inviato ai partecipanti: obiettivi, programma, sede, costi e rimborsi.", label: "Scarica l’infopack", meta: "PDF, in inglese, 11 pagine, 4,7 MB", href: "/documenti/HEART_infopack.pdf" },
@@ -202,6 +207,8 @@ export const it = {
       ["Regione Lazio", "Lazio", "", "/img/partner/regione-lazio.svg", "https://www.regione.lazio.it/"],
       ["CSV Lazio, sede di Viterbo", "Viterbo", "", "/img/partner/csv-lazio.png", "https://www.volontariatolazio.it/"],
       ["Prometeus", "Viterbo", "", "/img/partner/prometeus.png", "https://prometeuspartnership.wordpress.com/"],
+      ["La Tana degli Orchi", "Viterbo", "HEART", "/img/partner/tana-degli-orchi.png", "https://www.latanadegliorchi.it/"],
+      ["Il Cosmonauta", "Viterbo", "HEART", "/img/partner/il-cosmonauta.png", "https://www.facebook.com/ilcosmonauta"],
     ],
     closing: "Vuoi progettare con noi? Scrivici.",
   },

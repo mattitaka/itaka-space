@@ -96,6 +96,11 @@ export const en = {
           "The toolkit “4 pieces of HEART”: five role-playing games, four by the partner teams and one by us, with the exercises and safety tools to run them. It is meant for anyone who facilitates groups of young people, no experience needed. Free, under a Creative Commons licence: download it below.",
         ] },
       ],
+      localTitle: "With us in Viterbo",
+      local: [
+        ["La Tana degli Orchi", "Cultural gaming association", "", "/img/partner/tana-degli-orchi.png", "https://www.latanadegliorchi.it/"],
+        ["Il Cosmonauta", "Arci club", "", "/img/partner/il-cosmonauta.png", "https://www.facebook.com/ilcosmonauta"],
+      ],
       downloads: [
         { title: "Toolkit · 4 pieces of HEART", lang: "en", text: "Five role-playing games, four by the partner teams and one by ItaKA, with the exercises and safety tools to run them. For anyone who facilitates groups of young people. No experience needed. Creative Commons BY-SA 4.0: use it, adapt it, share it, credit the source.", label: "Download the toolkit", meta: "PDF, 44 pages, 0.7 MB", href: "/documenti/HEART_toolkit.pdf" },
         { title: "Course infopack", lang: "en", text: "The pack sent to participants: objectives, programme, venue, costs and reimbursements.", label: "Download the infopack", meta: "PDF, 11 pages, 4.7 MB", href: "/documenti/HEART_infopack.pdf" },
@@ -201,6 +206,8 @@ export const en = {
       ["Regione Lazio (Lazio Region)", "Lazio", "", "/img/partner/regione-lazio.svg", "https://www.regione.lazio.it/"],
       ["CSV Lazio, Viterbo office", "Viterbo", "", "/img/partner/csv-lazio.png", "https://www.volontariatolazio.it/"],
       ["Prometeus", "Viterbo", "", "/img/partner/prometeus.png", "https://prometeuspartnership.wordpress.com/"],
+      ["La Tana degli Orchi", "Viterbo", "HEART", "/img/partner/tana-degli-orchi.png", "https://www.latanadegliorchi.it/"],
+      ["Il Cosmonauta", "Viterbo", "HEART", "/img/partner/il-cosmonauta.png", "https://www.facebook.com/ilcosmonauta"],
     ],
     closing: "Want to design a project with us? Write to us.",
   },
