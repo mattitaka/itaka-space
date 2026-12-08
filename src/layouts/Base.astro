@@ -5,7 +5,7 @@ import '../styles/extra.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Logo from '../components/Logo.astro';
-import { ui, type Lang, type RouteKey } from '../i18n/ui';
+import { ui, nav, type Lang, type RouteKey } from '../i18n/ui';
 import { t } from '../data';
 import { DRAFT, SOCIAL } from '../site';
 interface Props { lang: Lang; title?: string; description?: string; current?: RouteKey; alternate: string; intro?: boolean }
@@ -30,11 +30,14 @@ const orgLd = {
   sameAs: [SOCIAL.instagram, SOCIAL.youtube, SOCIAL.facebook],
 };
 const desc = description ?? t(lang).meta.description;
+// posizione della pagina nell'ordine del menu: decide da che lato entra la pagina nuova
+const menuKey = current && ['heart', 'fot', 'edit'].includes(current) ? 'projects' : current;
+const vtIndex = menuKey === 'home' ? 0 : menuKey && nav.includes(menuKey) ? nav.indexOf(menuKey) + 1 : nav.length + 1;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const altUrl = new URL(alternate, Astro.site);
 ---
 <!doctype html>
-<html lang={s.htmlLang}>
+<html lang={s.htmlLang} data-vt-index={vtIndex}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,6 +63,14 @@ const altUrl = new URL(alternate, Astro.site);
     {DRAFT && <meta name="robots" content="noindex" />}
     {current === 'home' && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
     <script is:inline>
+      // Cambio pagina: verso una voce più a destra nel menu la pagina entra da destra, verso una più a sinistra da sinistra.
+      window.addEventListener('pagereveal', function () {
+        try {
+          var root = document.documentElement, idx = Number(root.getAttribute('data-vt-index')), from = sessionStorage.getItem('itaka-vt-from');
+          root.setAttribute('data-vt-dir', from !== null && Number(from) > idx ? 'back' : 'forward');
+          sessionStorage.setItem('itaka-vt-from', String(idx));
+        } catch (e) {}
+      });
       (function () { try { if (localStorage.getItem('itaka-theme') === 'dark') document.documentElement.setAttribute('data-itaka-theme', 'dark'); } catch (e) {} })();
     </script>
   </head>
