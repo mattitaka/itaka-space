@@ -162,6 +162,14 @@ export const it = {
       ["Circle of Sustainable Europe", "Belgio", "Fields of Tomorrow"],
       ["Fibonacci Wellness Hub", "Romania", "Fields of Tomorrow"],
     ],
+    localTitle: "Sul territorio",
+    localText: "Le istituzioni e le realtà della Tuscia e del Lazio con cui abbiamo collaborato.",
+    localRows: [
+      ["Comune di Viterbo", "Viterbo", ""],
+      ["Regione Lazio", "Lazio", ""],
+      ["CSV Lazio, sede di Viterbo", "Viterbo", ""],
+      ["Prometeus", "Viterbo", ""],
+    ],
     closing: "Vuoi progettare con noi? Scrivici.",
   },
   join: {

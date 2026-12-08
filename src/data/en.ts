@@ -162,6 +162,14 @@ export const en = {
       ["Circle of Sustainable Europe", "Belgium", "Fields of Tomorrow"],
       ["Fibonacci Wellness Hub", "Romania", "Fields of Tomorrow"],
     ],
+    localTitle: "In our region",
+    localText: "The institutions and organisations in Tuscia and Lazio we have worked with.",
+    localRows: [
+      ["Comune di Viterbo (City of Viterbo)", "Viterbo", ""],
+      ["Regione Lazio (Lazio Region)", "Lazio", ""],
+      ["CSV Lazio, Viterbo office", "Viterbo", ""],
+      ["Prometeus", "Viterbo", ""],
+    ],
     closing: "Want to design a project with us? Write to us.",
   },
   join: {

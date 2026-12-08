@@ -1,0 +1,15 @@
+---
+// Griglia di loghi: [nome, luogo, progetti, logo]. Senza logo compare il nome.
+interface Props { rows: readonly (readonly string[])[] }
+const { rows } = Astro.props;
+---
+<ul class="partners">
+  {rows.map((r) => (
+    <li>
+      <span class="logo-tile">{r[3] ? <img src={r[3]} alt={`Logo ${r[0]}`} loading="lazy" decoding="async" /> : <span class="logo-name" aria-hidden="true">{r[0]}</span>}</span>
+      <p class="name">{r[0]}</p>
+      <p class="muted small">{r[1]}</p>
+      {r[2] && <p class="small">{r[2]}</p>}
+    </li>
+  ))}
+</ul>
