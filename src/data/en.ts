@@ -105,7 +105,7 @@ export const en = {
         { i: "lightbulb", k: "What came out of it", v: "Four games, designed in a single day by four international teams, and a toolkit that collects everything." },
       ],
       downloads: [
-        { title: "Toolkit · 24(one)-piece of HEART", lang: "en", text: "Four role-playing games and the tools to facilitate them, designed by the participants of HEART. For anyone who facilitates groups of young people: no experience needed, just curiosity, care and an hour. Licensed under Creative Commons BY-SA 4.0: use it, adapt it, share it, and credit the source.", label: "Download the toolkit", meta: "PDF, 40 pages, 1.5 MB", href: "/documenti/HEART_toolkit.pdf" },
+        { title: "Toolkit · 4 pieces of HEART", lang: "en", text: "Five role-playing games, four designed by the partner teams and one by ItaKA, with the exercises and safety tools to facilitate them. For anyone who facilitates groups of young people: no experience needed, just curiosity, care and an hour. Licensed under Creative Commons BY-SA 4.0: use it, adapt it, share it, and credit the source.", label: "Download the toolkit", meta: "PDF, 44 pages, 0.7 MB", href: "/documenti/HEART_toolkit.pdf" },
         { title: "Course infopack", lang: "en", text: "The information pack sent to participants: objectives, programme, venue, costs and reimbursements.", label: "Download the infopack", meta: "PDF, 11 pages, 4.7 MB", href: "/documenti/HEART_infopack.pdf" },
       ],
       ente: "the Italian Youth Agency (AIG)",

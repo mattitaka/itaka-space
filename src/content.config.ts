@@ -16,6 +16,7 @@ const news = defineCollection({
       immagine: z.string().optional().nullable(),
       alt: z.string().optional().nullable(),
       consenso_foto: z.boolean().optional().nullable(),
+      traduzione: z.string().optional().nullable(),
     })
     .superRefine((v, ctx) => {
       if (v.immagine) {

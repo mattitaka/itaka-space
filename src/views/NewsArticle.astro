@@ -1,5 +1,6 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { translationOf } from '../lib/news';
 import Base from '../layouts/Base.astro';
 import { formatDate, routes, type Lang } from '../i18n/ui';
 import { t } from '../data';
@@ -9,12 +10,16 @@ const c = t(lang).news;
 const other: Lang = lang === 'it' ? 'en' : 'it';
 const { Content } = await render(entry);
 const d = entry.data;
+// Se esiste la versione nell'altra lingua, il pulsante IT/EN porta lì.
+const tr = translationOf(entry, await getCollection('news'));
+const alt = `${routes[other].news}${tr ? tr.id : entry.id}/`;
 ---
-<Base lang={lang} title={d.title} description={d.riassunto ?? undefined} current="news" alternate={`${routes[other].news}${entry.id}/`}>
+<Base lang={lang} title={d.title} description={d.riassunto ?? undefined} current="news" alternate={alt}>
   <header class="page-head">
     <p class="kicker"><time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, lang)}</time>{`, ${c.by} ${d.autore}`}</p>
     <h1 class="title" lang={d.lang}>{d.title}</h1>
-    {d.lang !== lang && <p class="muted">{c.langNote}</p>}
+    {d.lang !== lang && !tr && <p class="muted">{c.langNote}</p>}
+    {tr && <p><a class="textlink" href={tr.data.lang === lang ? `${routes[lang].news}${tr.id}/` : alt} lang={tr.data.lang}>{tr.data.lang === 'en' ? 'Read in English' : 'Leggi in italiano'}</a></p>}
   </header>
   <section class="section">
     <article class="article" lang={d.lang} style="grid-column: 1 / -1">

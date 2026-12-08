@@ -47,6 +47,9 @@ content:
       - name: consenso_foto
         label: Confermo di avere il consenso scritto di tutte le persone riconoscibili nella foto (e dei genitori, per i minori)
         type: boolean
+      - name: traduzione
+        label: Traduzione (facoltativa) · nome del file della stessa news nell'altra lingua, senza .md (es. 2026-12-08-our-youtube-channel-is-live)
+        type: string
       - name: body
         label: Testo
         type: rich-text

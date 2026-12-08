@@ -105,7 +105,7 @@ export const it = {
         { i: "lightbulb", k: "Cosa ne è uscito", v: "Quattro giochi, progettati in un solo giorno da quattro squadre internazionali, e un toolkit che raccoglie tutto." },
       ],
       downloads: [
-        { title: "Toolkit · 24(one)-piece of HEART", lang: "en", text: "Four role-playing games and the tools to facilitate them, designed by the participants of HEART. For anyone who facilitates groups of young people: no experience needed, just curiosity, care and an hour. Licensed under Creative Commons BY-SA 4.0: use it, adapt it, share it, and credit the source.", label: "Download the toolkit", meta: "PDF, 40 pages, 1.5 MB", href: "/documenti/HEART_toolkit.pdf" },
+        { title: "Toolkit · 4 pieces of HEART", lang: "en", text: "Five role-playing games, four designed by the partner teams and one by ItaKA, with the exercises and safety tools to facilitate them. For anyone who facilitates groups of young people: no experience needed, just curiosity, care and an hour. Licensed under Creative Commons BY-SA 4.0: use it, adapt it, share it, and credit the source.", label: "Download the toolkit", meta: "PDF, 44 pages, 0.7 MB", href: "/documenti/HEART_toolkit.pdf" },
         { title: "Infopack del corso", lang: "it", text: "Il pacchetto informativo inviato ai partecipanti: obiettivi, programma, sede, costi e rimborsi.", label: "Scarica l’infopack", meta: "PDF, in inglese, 11 pagine, 4,7 MB", href: "/documenti/HEART_infopack.pdf" },
       ],
       ente: "dell’Agenzia Italiana per la Gioventù",

@@ -6,6 +6,7 @@ autore: Redazione ItaKA
 riassunto: Quattro giochi di ruolo e gli strumenti per facilitarli, nati dal
   corso HEART di aprile. Liberi da usare e adattare.
 consenso_foto: false
+traduzione: 2026-11-21-the-heart-toolkit-is-now-available
 ---
 Ad aprile, a Viterbo, Youth Workers di cinque paesi si sono chiesti come il gioco possa aiutare i giovani a parlare di relazioni, emozioni, identità e corpo.
 

@@ -6,11 +6,12 @@ import Icon from '../components/Icon.astro';
 import NewsList from '../components/NewsList.astro';
 import { routes, type Lang } from '../i18n/ui';
 import { t } from '../data';
+import { forLang } from '../lib/news';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang).home;
 const other: Lang = lang === 'it' ? 'en' : 'it';
-const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const news = forLang((await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date), lang).slice(0, 3);
 ---
 <Base lang={lang} current="home" alternate={routes[other].home} intro>
   <section class="hero" data-intro-hero>

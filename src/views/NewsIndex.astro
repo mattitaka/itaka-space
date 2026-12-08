@@ -4,11 +4,12 @@ import Base from '../layouts/Base.astro';
 import NewsList from '../components/NewsList.astro';
 import { routes, type Lang } from '../i18n/ui';
 import { t } from '../data';
+import { forLang } from '../lib/news';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang).news;
 const other: Lang = lang === 'it' ? 'en' : 'it';
-const items = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const items = forLang((await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date), lang);
 ---
 <Base lang={lang} title={c.title} current="news" alternate={routes[other].news}>
   <header class="page-head">
