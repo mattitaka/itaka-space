@@ -50,9 +50,9 @@ const news = forLang((await getCollection('news')).sort((a, b) => +b.data.date -
         return (
           <li class="card">
             <a href={routes[lang][k]}>
-              {p.image
+              <span class="card-media">{p.image
                 ? <img src={p.image} alt={p.imageAlt} width="1600" height="900" loading="lazy" decoding="async" />
-                : <span class="card-mark" aria-hidden="true">{p.name}</span>}
+                : <span class="card-mark" aria-hidden="true">{p.name}</span>}</span>
               <span class="kicker">{p.kind}</span>
               <span class="card-title">{p.name}</span>
             </a>

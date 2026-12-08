@@ -68,13 +68,10 @@ const altUrl = new URL(alternate, Astro.site);
     {DRAFT && (
       <div class="draftbar"><div class="wrap">{lang === 'it' ? 'Versione di prova.' : 'Preview version.'} {s.verifyLegend}</div></div>
     )}
-    {intro ? (
-      <div class="intro-pin" data-intro-pin><Header lang={lang} current={current} alternate={alternate} /></div>
-    ) : (
-      <Header lang={lang} current={current} alternate={alternate} />
-    )}
+    <Header lang={lang} current={current} alternate={alternate} />
     {intro && (
       <>
+        <div class="intro-space" aria-hidden="true"></div>
         <div class="intro-logo" data-intro-logo aria-hidden="true"><Logo title="ITAKA" /></div>
         <button type="button" class="intro-cue" data-intro-cue aria-label={lang === 'it' ? 'Scorri per continuare' : 'Scroll to continue'} title={lang === 'it' ? 'Scorri per continuare' : 'Scroll to continue'}><span aria-hidden="true"></span></button>
       </>
@@ -90,18 +87,18 @@ const altUrl = new URL(alternate, Astro.site);
         (function () {
           var root = document.documentElement;
           if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          var pin = document.querySelector('[data-intro-pin]');
+          var head = document.querySelector('.site-header');
           var big = document.querySelector('[data-intro-logo]');
           var cue = document.querySelector('[data-intro-cue]');
           var hero = document.querySelector('[data-intro-hero]');
-          var target = pin && pin.querySelector('.logo svg');
-          if (!pin || !big || !hero || !target) return;
+          var target = head && head.querySelector('.logo svg');
+          if (!head || !big || !hero || !target) return;
           root.classList.add('intro-on');
           var H = 0, T = 1, bw = 0, queued = false;
           var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
           var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
           function layout() {
-            H = pin.querySelector('.site-header').offsetHeight;
+            H = head.offsetHeight;
             T = Math.round(window.innerHeight * 0.65);
             bw = Math.min(window.innerWidth * 0.86, 1100);
             big.style.width = bw + 'px';
@@ -151,6 +148,54 @@ const altUrl = new URL(alternate, Astro.site);
           sync();
         });
         sync();
+      })();
+      // Intestazione: più bassa quando si scorre, nascosta scendendo, di nuovo visibile risalendo.
+      // Menu a tendina: si chiude cliccando fuori o con Esc.
+      (function () {
+        var head = document.querySelector('.site-header');
+        if (!head) return;
+        var root = document.documentElement, menu = head.querySelector('details.menu');
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var last = window.scrollY, queued = false;
+        function hideFrom() {
+          var t = root.classList.contains('intro-on') ? (parseFloat(getComputedStyle(root).getPropertyValue('--intro-t')) || 0) : 0;
+          return t + head.offsetHeight * 2;
+        }
+        function update() {
+          queued = false;
+          var y = window.scrollY, dy = y - last;
+          head.classList.toggle('is-compact', y > 16);
+          if (y <= 0) { head.classList.remove('is-hidden'); last = 0; return; }
+          if (Math.abs(dy) < 6) return;
+          var keep = (menu && menu.open) || head.querySelector(':focus-visible');
+          head.classList.toggle('is-hidden', !calm && dy > 0 && y > hideFrom() && !keep);
+          last = y;
+        }
+        window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+        head.addEventListener('focusin', function () { head.classList.remove('is-hidden'); });
+        if (menu) {
+          document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+        }
+        update();
+      })();
+      // Comparsa dei contenuti allo scorrimento. Senza JavaScript o con "riduci movimento" tutto resta visibile.
+      (function () {
+        if (!('IntersectionObserver' in window) || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var groups = '.cards, .partners, .blocks, .rows, .newslist, .keyfacts, .people';
+        var items = [];
+        document.querySelectorAll('main .section > *').forEach(function (el) {
+          if (el.matches(groups)) Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty('--rv-i', String(Math.min(i, 5))); items.push(c); });
+          else items.push(el);
+        });
+        if (!items.length) return;
+        var vh = window.innerHeight;
+        items.forEach(function (el) { el.classList.add('rv'); if (el.getBoundingClientRect().top < vh * 0.95) el.classList.add('rv-in'); });
+        document.documentElement.classList.add('rv-on');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -6% 0px' });
+        items.forEach(function (el) { if (!el.classList.contains('rv-in')) io.observe(el); });
       })();
       (function () {
         if (window.__itakaTools) return; window.__itakaTools = true;
