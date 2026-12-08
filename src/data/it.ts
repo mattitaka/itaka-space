@@ -160,15 +160,15 @@ export const it = {
     rows: [
       ["IKReON", "Slovacchia", "HEART, Fields of Tomorrow", "/img/partner/ikreon.svg", "https://ikreon.com/"],
       ["Federation of Youth Clubs of Armenia (FYCA)", "Armenia", "HEART, Fields of Tomorrow", "/img/partner/fyca.svg", "https://www.fyca.net/"],
-      ["Innoved Lietuva", "Lituania", "HEART, Fields of Tomorrow", "/img/partner/innoved-lietuva.svg"],
+      ["Innoved Lietuva", "Lituania", "HEART, Fields of Tomorrow", "/img/partner/innoved-lietuva.svg", "https://www.innoved.lt/"],
       ["Mountain Sporting Club Azot", "Macedonia del Nord", "HEART", "/img/partner/azot.svg"],
       ["Circle of Sustainable Europe", "Belgio", "Fields of Tomorrow", "/img/partner/cose.png", "https://cose-eu.org/"],
-      ["Fibonacci Wellness Hub", "Romania", "Fields of Tomorrow", "/img/partner/fibonacci-wellness-hub.png", "https://www.facebook.com/profile.php?id=61573859587527"],
+      ["Fibonacci Wellness Hub", "Romania", "Fields of Tomorrow", "/img/partner/fibonacci-wellness-hub.png", "https://fibonacciwellnesshub.ro/"],
     ],
     localTitle: "Sul territorio",
     localText: "Le istituzioni e le realtà della Tuscia e del Lazio con cui abbiamo collaborato.",
     localRows: [
-      ["Comune di Viterbo", "Viterbo", "", "/img/partner/comune-viterbo.png", "https://www.comune.viterbo.it/"],
+      ["Comune di Viterbo", "Viterbo", "", "/img/partner/comune-viterbo.png", "https://comune.viterbo.it/"],
       ["Regione Lazio", "Lazio", "", "/img/partner/regione-lazio.svg", "https://www.regione.lazio.it/"],
       ["CSV Lazio, sede di Viterbo", "Viterbo", "", "/img/partner/csv-lazio.png", "https://www.volontariatolazio.it/"],
       ["Prometeus", "Viterbo", "", "/img/partner/prometeus.png", "https://prometeuspartnership.wordpress.com/"],
