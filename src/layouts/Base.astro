@@ -8,8 +8,9 @@ import Logo from '../components/Logo.astro';
 import { ui, nav, type Lang, type RouteKey } from '../i18n/ui';
 import { t } from '../data';
 import { DRAFT, SOCIAL } from '../site';
-interface Props { lang: Lang; title?: string; description?: string; current?: RouteKey; alternate: string; intro?: boolean }
-const { lang, title, description, current, alternate, intro = false } = Astro.props;
+// theme: tema di colori della pagina (per ora i progetti con foto di copertina: heart, fot)
+interface Props { lang: Lang; title?: string; description?: string; current?: RouteKey; alternate: string; intro?: boolean; theme?: string }
+const { lang, title, description, current, alternate, intro = false, theme } = Astro.props;
 const s = ui[lang];
 const fullTitle = title ? `${title} · ItaKA APS` : `ItaKA APS · ${t(lang).home.title.replace(/\.$/, '')}`;
 const ogImage = new URL('/og.png?v=2', Astro.site);
@@ -37,7 +38,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const altUrl = new URL(alternate, Astro.site);
 ---
 <!doctype html>
-<html lang={s.htmlLang} data-vt-index={vtIndex}>
+<html lang={s.htmlLang} data-vt-index={vtIndex} data-project-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

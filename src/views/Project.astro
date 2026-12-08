@@ -22,7 +22,7 @@ const galleries = import.meta.glob<GalleryItem[]>('../data/gallerie/*.json', { e
 const gallery: GalleryItem[] = galleries[`../data/gallerie/${project}.json`] ?? [];
 const results: string | undefined = (p as any).results;
 ---
-<Base lang={lang} title={p.name} current={project} alternate={routes[other][project]} description={p.lead}>
+<Base lang={lang} title={p.name} current={project} alternate={routes[other][project]} description={p.lead} theme={project}>
   <header class="page-head">
     <p class="kicker">{p.kind}</p>
     <h1 class="title">{p.name}</h1>

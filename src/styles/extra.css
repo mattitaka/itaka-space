@@ -202,10 +202,23 @@ html.lb-open { overflow: hidden; }
 @keyframes lb-in { from { opacity: 0; transform: scale(0.98); } }
 
 /* video di copertina nella pagina progetto */
-.cover-video { position: relative; margin: 1rem 0 0; max-width: 60rem; }
-.cover-video .project-image { margin-top: 0; display: block; background: #101923; }
+.cover-video { position: relative; margin: 1rem 0 0; width: 100%; max-width: min(40rem, calc((100svh - 15rem) * 16 / 9)); }
+.cover-video .project-image { margin-top: 0; display: block; max-width: none; height: auto; width: 100%; background: var(--footer, #101923); }
 .cv-toggle { position: absolute; right: 0.9rem; bottom: 0.9rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border: 1.5px solid rgba(255,255,255,0.8); border-radius: 50%; background: rgba(16,25,35,0.65); color: #ffffff; cursor: pointer; }
 .cv-toggle:hover, .cv-toggle:focus-visible { background: #ffffff; color: #101923; }
 .cv-toggle:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
 .cv-toggle span { width: 0; height: 0; margin-left: 0.2rem; border-left: 0.75rem solid currentColor; border-top: 0.45rem solid transparent; border-bottom: 0.45rem solid transparent; }
 .cv-toggle.is-playing span { margin-left: 0; width: 0.7rem; height: 0.85rem; border: 0; border-left: 0.22rem solid currentColor; border-right: 0.22rem solid currentColor; }
+
+/* ===== Temi di colore dei progetti, ricavati dalle copertine =====
+   HEART: crema, corallo e mattone dell'illustrazione. Fields of Tomorrow: pietra, terracotta e mattoni del loggiato.
+   Contrasti verificati (WCAG AA): testo/sfondo >= 14:1, testo secondario >= 7:1, colore d'accento >= 5:1. */
+:root[data-project-theme="heart"] { --paper: #fdf7ee; --ink: #3d1b14; --muted: #6b4a3f; --hair: rgba(61, 27, 20, 0.18); --accent: #b8432a; --footer: #3d1b14; }
+:root[data-project-theme="heart"][data-itaka-theme="dark"] { --paper: #1f1411; --ink: #fff4ea; --muted: #d7bfb2; --hair: rgba(255, 244, 234, 0.2); --accent: #ff9e7d; --footer: #170e0c; }
+:root[data-project-theme="fot"] { --paper: #f8f5f0; --ink: #2e211c; --muted: #5e4f48; --hair: rgba(46, 33, 28, 0.18); --accent: #9c4a2c; --footer: #2e211c; }
+:root[data-project-theme="fot"][data-itaka-theme="dark"] { --paper: #1b1715; --ink: #f6f0ea; --muted: #cdbfb5; --hair: rgba(246, 240, 234, 0.2); --accent: #f2a283; --footer: #141110; }
+.site-footer { background: var(--footer, #101923); }
+.site-footer .pill:hover { color: var(--footer, #101923); }
+.kicker { color: var(--accent, inherit); }
+.heading::after { background: var(--accent, var(--ink)); }
+.keyfacts .icon { color: var(--accent, currentColor); }
