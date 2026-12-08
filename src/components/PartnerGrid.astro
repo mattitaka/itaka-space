@@ -1,15 +1,24 @@
 ---
-// Griglia di loghi: [nome, luogo, progetti, logo]. Senza logo compare il nome.
-interface Props { rows: readonly (readonly string[])[] }
-const { rows } = Astro.props;
+// Griglia di loghi: [nome, luogo, progetti, logo, sito]. Senza logo compare il nome.
+// Se c'è il sito, tutta la scheda è un link che si apre in una nuova scheda.
+interface Props { rows: readonly (readonly string[])[]; lang: 'it' | 'en' }
+const { rows, lang } = Astro.props;
+const newTab = lang === 'it' ? '(sito esterno, si apre in una nuova scheda)' : '(external site, opens in a new tab)';
 ---
 <ul class="partners">
-  {rows.map((r) => (
-    <li>
-      <span class="logo-tile">{r[3] ? <img src={r[3]} alt={`Logo ${r[0]}`} loading="lazy" decoding="async" /> : <span class="logo-name" aria-hidden="true">{r[0]}</span>}</span>
-      <p class="name">{r[0]}</p>
-      <p class="muted small">{r[1]}</p>
-      {r[2] && <p class="small">{r[2]}</p>}
-    </li>
-  ))}
+  {rows.map((r) => {
+    const body = (
+      <>
+        <span class="logo-tile">{r[3] ? <img src={r[3]} alt={r[4] ? '' : `Logo ${r[0]}`} loading="lazy" decoding="async" /> : <span class="logo-name" aria-hidden="true">{r[0]}</span>}</span>
+        <span class="name">{r[0]}{r[4] && <span class="ext" aria-hidden="true"> ↗</span>}{r[4] && <span class="sr-only"> {newTab}</span>}</span>
+      </>
+    );
+    return (
+      <li>
+        {r[4] ? <a class="partner-link" href={r[4]} target="_blank" rel="noopener">{body}</a> : <div class="partner-link">{body}</div>}
+        <p class="muted small">{r[1]}</p>
+        {r[2] && <p class="small">{r[2]}</p>}
+      </li>
+    );
+  })}
 </ul>

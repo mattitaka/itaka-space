@@ -14,12 +14,12 @@ const other: Lang = lang === 'it' ? 'en' : 'it';
     <p class="lead">{c.text}</p>
   </header>
   <section class="section">
-    <PartnerGrid rows={c.rows} />
+    <PartnerGrid rows={c.rows} lang={lang} />
   </section>
   <section class="section">
     <h2 class="heading">{c.localTitle}</h2>
     <p class="lead" style="grid-column: 1 / -1">{c.localText}</p>
-    <div style="grid-column: 1 / -1"><PartnerGrid rows={c.localRows} /></div>
+    <div style="grid-column: 1 / -1"><PartnerGrid rows={c.localRows} lang={lang} /></div>
   </section>
   <section class="section">
     <p class="closing" style="grid-column: 1 / -1">{c.closing} <a href="mailto:ciao@itaka.space">ciao@itaka.space</a></p>

@@ -75,3 +75,14 @@
 
 /* progetta con noi */
 .done-list { display: grid; gap: 0.6rem; }
+
+/* schede partner cliccabili */
+.partner-link { display: grid; gap: 0.8rem; color: inherit; text-decoration: none; }
+.partner-link .name { font-weight: 600; }
+.partner-link .ext { font-weight: 400; }
+a.partner-link .logo-tile { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+a.partner-link:hover .logo-tile, a.partner-link:focus-visible .logo-tile { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+a.partner-link:hover .name, a.partner-link:focus-visible .name { text-decoration: underline; text-underline-offset: 0.2em; }
+a.partner-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.partners .name { margin-top: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
