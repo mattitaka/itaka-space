@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { rich, routes, type Lang } from '../i18n/ui';
+import { t } from '../data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).cooperate;
+const pr = t(lang).projects;
+const other: Lang = lang === 'it' ? 'en' : 'it';
+const projects = (['heart', 'fot', 'edit'] as const).map((k) => ({ k, p: pr[k] as any }));
+---
+<Base lang={lang} title={c.navLabel} current="cooperate" alternate={routes[other].cooperate} description={c.lead}>
+  <header class="page-head">
+    <h1 class="title">{c.title}</h1>
+    <p class="lead">{c.lead}</p>
+  </header>
+  <section class="section">
+    <h2 class="heading">{c.factsLabel}</h2>
+    <dl class="facts">{c.facts.map(([k, v]) => (<><dt>{k}</dt><dd set:html={rich(v)} /></>))}</dl>
+  </section>
+  <section class="section">
+    <h2 class="heading">{c.themesLabel}</h2>
+    <div class="blocks">
+      {c.themes.map((th) => <div class="block"><Icon name={th.icon} /><h3>{th.b}</h3><p>{th.t}</p></div>)}
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="heading">{c.offerLabel}</h2>
+    <div class="prose">
+      <ul class="plain">{c.offer.map((o) => <li set:html={rich(o)} />)}</ul>
+      <p>{c.methods}</p>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="heading">{c.doneLabel}</h2>
+    <ul class="plain done-list">
+      {projects.map(({ k, p }) => (
+        <li>
+          <a class="textlink" href={routes[lang][k]}>{p.name}</a>
+          <span class="muted small"> · {p.code}</span>
+          {p.results && <> · <a class="small" href={p.results} rel="noopener">{c.platform}</a></>}
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="section">
+    <h2 class="heading">{c.contactLabel}</h2>
+    <div class="prose">
+      <p>{c.contact} <a href="mailto:ciao@itaka.space">ciao@itaka.space</a></p>
+      <p class="note">{c.pif}</p>
+    </div>
+  </section>
+</Base>

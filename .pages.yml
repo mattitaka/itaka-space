@@ -53,3 +53,52 @@ content:
       - name: body
         label: Testo
         type: rich-text
+  - name: opportunita
+    label: Opportunità aperte
+    type: collection
+    path: src/content/opportunita
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        label: Titolo (es. Scambio giovanile in Lituania)
+        type: string
+        required: true
+      - name: lang
+        label: Lingua in cui scrivi
+        type: select
+        required: true
+        options:
+          values:
+            - name: it
+              label: Italiano
+            - name: en
+              label: English
+      - name: tipo
+        label: Tipo (es. Scambio giovanile, Corso di formazione, Volontariato)
+        type: string
+        required: true
+      - name: luogo
+        label: Luogo (es. Vilnius, Lituania)
+        type: string
+      - name: date
+        label: Date dell'attività (es. 10–17 marzo 2027)
+        type: string
+      - name: eta
+        label: Età dei partecipanti (es. 18–25 anni)
+        type: string
+      - name: posti
+        label: Posti disponibili (es. 5 + 1 accompagnatore)
+        type: string
+      - name: scadenza
+        label: Scadenza delle candidature (dopo questa data l'opportunità sparisce dal sito)
+        type: date
+        required: true
+      - name: link
+        label: Link al modulo di candidatura (facoltativo)
+        type: string
+      - name: descrizione
+        label: Descrizione breve, una o due frasi (massimo 400 caratteri)
+        type: text
+      - name: traduzione
+        label: Traduzione (facoltativa) · nome del file della stessa opportunità nell'altra lingua, senza .md
+        type: string

@@ -8,6 +8,10 @@ export const SOCIAL = {
   facebook: 'https://www.facebook.com/profile.php?id=61597223555196',
 };
 
+// Indirizzo del modulo di iscrizione alla newsletter (per esempio la pagina del modulo di Brevo).
+// Finché è vuoto, il pulsante della newsletter non compare.
+export const NEWSLETTER_URL = '';
+
 // Indirizzo del Google Form per la domanda di ammissione, nella forma
 // https://docs.google.com/forms/d/e/.../viewform?embedded=true
 // Finché è vuoto, la pagina Partecipa mostra l'invito a scrivere a ciao@itaka.space.

@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Social from './Social.astro';
+import Newsletter from './Newsletter.astro';
 import { nav, routes, ui, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -16,12 +17,14 @@ const year = new Date().getFullYear();
         <p>{`${s.taxCode} 90151290567`}<br />{s.runts}</p>
         <p class="social-title">{s.socialLabel}</p>
         <Social lang={lang} class="social-footer" withNames />
+        <Newsletter lang={lang} variant="dark" />
       </div>
       <ul>
         {nav.map((k) => <li><a href={routes[lang][k]}>{s.nav[k]}</a></li>)}
       </ul>
       <ul>
         <li><a href="mailto:ciao@itaka.space">ciao@itaka.space</a></li>
+        <li><a href={routes[lang].cooperate}>{s.nav.cooperate}</a></li>
         <li><a href={routes[lang].transparency}>{s.nav.transparency}</a></li>
         <li><a href={routes[lang].privacy}>{s.nav.privacy}</a></li>
       </ul>

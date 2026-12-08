@@ -3,20 +3,20 @@ export const langs: Lang[] = ['it', 'en'];
 
 export type RouteKey =
   | 'home' | 'about' | 'projects' | 'heart' | 'fot' | 'edit'
-  | 'partners' | 'news' | 'join' | 'support' | 'transparency' | 'contact' | 'privacy';
+  | 'partners' | 'news' | 'join' | 'support' | 'transparency' | 'contact' | 'privacy' | 'cooperate';
 
 export const routes: Record<Lang, Record<RouteKey, string>> = {
   it: {
     home: '/it/', about: '/it/chi-siamo/', projects: '/it/progetti/',
     heart: '/it/progetti/heart/', fot: '/it/progetti/fields-of-tomorrow/', edit: '/it/progetti/edit/',
     partners: '/it/partner/', news: '/it/news/', join: '/it/partecipa/', support: '/it/sostienici/',
-    transparency: '/it/trasparenza/', contact: '/it/contatti/', privacy: '/it/privacy/',
+    transparency: '/it/trasparenza/', contact: '/it/contatti/', privacy: '/it/privacy/', cooperate: '/it/progetta-con-noi/',
   },
   en: {
     home: '/en/', about: '/en/about/', projects: '/en/projects/',
     heart: '/en/projects/heart/', fot: '/en/projects/fields-of-tomorrow/', edit: '/en/projects/edit/',
     partners: '/en/partners/', news: '/en/news/', join: '/en/get-involved/', support: '/en/support-us/',
-    transparency: '/en/transparency/', contact: '/en/contact/', privacy: '/en/privacy/',
+    transparency: '/en/transparency/', contact: '/en/contact/', privacy: '/en/privacy/', cooperate: '/en/partner-with-us/',
   },
 };
 
@@ -25,7 +25,7 @@ export const nav: RouteKey[] = ['about', 'projects', 'partners', 'news', 'join',
 export const ui = {
   it: {
     htmlLang: 'it',
-    nav: { about: 'Chi siamo', projects: 'Progetti', partners: 'Partner', news: 'News', join: 'Partecipa', support: 'Sostienici', contact: 'Contatti', transparency: 'Trasparenza', privacy: 'Privacy' } as Record<string, string>,
+    nav: { about: 'Chi siamo', projects: 'Progetti', partners: 'Partner', news: 'News', join: 'Partecipa', support: 'Sostienici', contact: 'Contatti', transparency: 'Trasparenza', privacy: 'Privacy', cooperate: 'Progetta con noi' } as Record<string, string>,
     skip: 'Vai al contenuto',
     menu: 'Menu',
     otherLang: 'English',
@@ -47,7 +47,7 @@ export const ui = {
   },
   en: {
     htmlLang: 'en',
-    nav: { about: 'About', projects: 'Projects', partners: 'Partners', news: 'News', join: 'Get involved', support: 'Support us', contact: 'Contact', transparency: 'Transparency', privacy: 'Privacy' } as Record<string, string>,
+    nav: { about: 'About', projects: 'Projects', partners: 'Partners', news: 'News', join: 'Get involved', support: 'Support us', contact: 'Contact', transparency: 'Transparency', privacy: 'Privacy', cooperate: 'Partner with us' } as Record<string, string>,
     skip: 'Skip to content',
     menu: 'Menu',
     otherLang: 'Italiano',

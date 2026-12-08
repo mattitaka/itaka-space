@@ -30,4 +30,22 @@ const news = defineCollection({
     }),
 });
 
-export const collections = { news };
+// Opportunità aperte (mobilità, scambi, formazioni): si pubblicano dal pannello e compaiono in Partecipa fino alla scadenza.
+const opportunita = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/opportunita' }),
+  schema: z.object({
+    title: z.string().min(3),
+    lang: z.enum(['it', 'en']),
+    tipo: z.string().min(2),
+    luogo: z.string().optional().nullable(),
+    date: z.string().optional().nullable(),
+    eta: z.string().optional().nullable(),
+    posti: z.string().optional().nullable(),
+    scadenza: z.coerce.date(),
+    link: z.string().url().optional().nullable(),
+    descrizione: z.string().max(400).optional().nullable(),
+    traduzione: z.string().optional().nullable(),
+  }),
+});
+
+export const collections = { news, opportunita };

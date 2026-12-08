@@ -5,20 +5,52 @@ import FormEmbed from '../components/FormEmbed.astro';
 import { MEMBERSHIP_FORM_URL } from '../site';
 import { rich, routes, type Lang } from '../i18n/ui';
 import { t } from '../data';
+import { getCollection } from 'astro:content';
+import Newsletter from '../components/Newsletter.astro';
+import { formatDate } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang).join;
 const other: Lang = lang === 'it' ? 'en' : 'it';
+// Opportunità: si mostrano quelle nella lingua della pagina, o senza traduzione, ordinate per scadenza.
+// Le scadute spariscono anche senza ricostruire il sito (script in fondo alla pagina).
+const all = await getCollection('opportunita');
+const ops = all
+  .filter((o) => o.data.lang === lang || !all.some((x) => x.id === o.data.traduzione && x.data.lang === lang))
+  .sort((a, b) => +a.data.scadenza - +b.data.scadenza);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <Base lang={lang} title={c.title} current="join" alternate={routes[other].join}>
   <header class="page-head">
     <h1 class="title">{c.title}</h1>
     <p class="lead">{c.lead}</p>
   </header>
+  <section class="section" id="opportunita">
+    <h2 class="heading">{c.openLabel}</h2>
+    <div class="openings">
+      <ul class="open-list">
+        {ops.map((o) => (
+          <li class="open-item" data-scadenza={iso(o.data.scadenza)} lang={o.data.lang}>
+            <p class="kicker">{o.data.tipo}</p>
+            <h3>{o.data.title}</h3>
+            <p class="small">{[o.data.luogo, o.data.date].filter(Boolean).join(' · ')}</p>
+            <p class="small">{[o.data.eta && `${c.openAge}: ${o.data.eta}`, o.data.posti && `${c.openPlaces}: ${o.data.posti}`].filter(Boolean).join(' · ')}</p>
+            {o.data.descrizione && <p>{o.data.descrizione}</p>}
+            <p class="actions">
+              {o.data.link && <a class="btn" href={o.data.link} rel="noopener">{c.openApply}</a>}
+              <span class="muted small">{c.openDeadline} {formatDate(o.data.scadenza, lang)}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="open-empty muted" hidden={ops.length > 0}>{c.openEmpty}</p>
+      <Newsletter lang={lang} />
+    </div>
+  </section>
   <section class="section">
     <h2 class="heading">{c.waysLabel}</h2>
     <div class="blocks">
-      {c.ways.map((w) => <div class="block"><Icon name={w.icon} /><h3>{w.b}</h3><p set:html={rich(w.t)} /></div>)}
+      {c.ways.map((w) => <div class="block"><Icon name={w.icon} /><h3>{w.b}</h3><p set:html={rich(w.t)} />{w.icon === 'building' && <p><a class="textlink" href={routes[lang].cooperate}>{t(lang).cooperate.navLabel}</a></p>}</div>)}
     </div>
   </section>
   <section class="section">
@@ -49,4 +81,12 @@ const other: Lang = lang === 'it' ? 'en' : 'it';
       <div class="block"><Icon name="heart-handshake" /><h3>{c.fewerLabel}</h3><p>{c.fewer}</p></div>
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var today = new Date(); var y = today.getFullYear(), m = String(today.getMonth() + 1).padStart(2, '0'), d = String(today.getDate()).padStart(2, '0');
+      var now = y + '-' + m + '-' + d, left = 0;
+      document.querySelectorAll('.open-item').forEach(function (li) { if (li.dataset.scadenza < now) li.hidden = true; else left++; });
+      var empty = document.querySelector('.open-empty'); if (empty) empty.hidden = left > 0;
+    })();
+  </script>
 </Base>

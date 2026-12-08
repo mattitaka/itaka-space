@@ -1,0 +1,16 @@
+---
+// Video di YouTube caricato solo al clic (youtube-nocookie): prima del clic non parte nessuna richiesta a Google.
+// Nessuna anteprima da YouTube: si può indicare un'immagine propria (poster) ospitata sul sito.
+interface Props { id: string; title: string; lang: 'it' | 'en'; poster?: string }
+const { id, title, lang, poster } = Astro.props;
+const label = lang === 'it' ? `Guarda il video: ${title}` : `Watch the video: ${title}`;
+const note = lang === 'it' ? 'Il video si carica da YouTube solo quando lo avvii.' : 'The video loads from YouTube only when you start it.';
+---
+<figure class="yt">
+  <button type="button" class="yt-play" data-yt={id} data-title={title} aria-label={label}>
+    {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+    <span class="yt-title" aria-hidden="true">{title}</span>
+    <span class="yt-icon" aria-hidden="true"></span>
+  </button>
+  <figcaption class="muted small">{title} · {note}</figcaption>
+</figure>

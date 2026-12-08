@@ -1,0 +1,16 @@
+---
+// Pulsante verso il modulo di iscrizione alla newsletter, ospitato dal servizio scelto (NEWSLETTER_URL in site.ts).
+// Finché l'indirizzo è vuoto, il pulsante non compare.
+import { NEWSLETTER_URL } from '../site';
+interface Props { lang: 'it' | 'en'; variant?: 'light' | 'dark' }
+const { lang, variant = 'light' } = Astro.props;
+const t = lang === 'it'
+  ? { b: 'Iscriviti alla newsletter', n: 'Poche email, solo quando c’è qualcosa da raccontare.' }
+  : { b: 'Subscribe to the newsletter', n: 'A few emails, only when there is something to tell.' };
+---
+{NEWSLETTER_URL && (
+  <div class={`newsletter newsletter-${variant}`}>
+    <a class="btn" href={NEWSLETTER_URL} rel="noopener">{t.b}</a>
+    <p class="small">{t.n}</p>
+  </div>
+)}
