@@ -211,14 +211,15 @@ html.lb-open { overflow: hidden; }
 .cv-toggle.is-playing span { margin-left: 0; width: 0.7rem; height: 0.85rem; border: 0; border-left: 0.22rem solid currentColor; border-right: 0.22rem solid currentColor; }
 
 /* ===== Temi di colore dei progetti, ricavati dalle copertine =====
-   HEART: crema, corallo e mattone dell'illustrazione. Fields of Tomorrow: pietra, terracotta e mattoni del loggiato.
+   HEART: crema, corallo e mattone dell'illustrazione. Fields of Tomorrow: il verde chiaro delle magliette del progetto.
    Contrasti verificati (WCAG AA): testo/sfondo >= 14:1, testo secondario >= 7:1, colore d'accento >= 5:1. */
 :root[data-project-theme="heart"] { --paper: #fdf7ee; --ink: #3d1b14; --muted: #6b4a3f; --hair: rgba(61, 27, 20, 0.18); --accent: #b8432a; --footer: #3d1b14; }
 :root[data-project-theme="heart"][data-itaka-theme="dark"] { --paper: #1f1411; --ink: #fff4ea; --muted: #d7bfb2; --hair: rgba(255, 244, 234, 0.2); --accent: #ff9e7d; --footer: #170e0c; }
-:root[data-project-theme="fot"] { --paper: #f8f5f0; --ink: #2e211c; --muted: #5e4f48; --hair: rgba(46, 33, 28, 0.18); --accent: #9c4a2c; --footer: #2e211c; }
-:root[data-project-theme="fot"][data-itaka-theme="dark"] { --paper: #1b1715; --ink: #f6f0ea; --muted: #cdbfb5; --hair: rgba(246, 240, 234, 0.2); --accent: #f2a283; --footer: #141110; }
+/* Fields of Tomorrow: il verde chiaro della stampa sulle magliette (--leaf, solo decorativo) con un verde scuro per i testi */
+:root[data-project-theme="fot"] { --paper: #ecf5e1; --ink: #1c2e12; --muted: #475a3a; --hair: rgba(28, 46, 18, 0.18); --accent: #3b711b; --leaf: #8cc451; --footer: #1c2e12; }
+:root[data-project-theme="fot"][data-itaka-theme="dark"] { --paper: #121a0e; --ink: #eef6e6; --muted: #c2d2b4; --hair: rgba(238, 246, 230, 0.2); --accent: #a6d672; --leaf: #8cc451; --footer: #0c1209; }
 .site-footer { background: var(--footer, #101923); }
 .site-footer .pill:hover { color: var(--footer, #101923); }
 .kicker { color: var(--accent, inherit); }
-.heading::after { background: var(--accent, var(--ink)); }
+.heading::after { background: var(--leaf, var(--accent, var(--ink))); }
 .keyfacts .icon { color: var(--accent, currentColor); }
