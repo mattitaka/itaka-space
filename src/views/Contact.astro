@@ -7,9 +7,9 @@ import { SOCIAL } from '../site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang).contact;
-// Instagram con la sua icona, e YouTube subito dopo.
+// Instagram con la sua icona, poi YouTube e Facebook.
 const items = c.items.flatMap((i) => i.k === 'Instagram'
-  ? [{ ...i, i: 'instagram', href: SOCIAL.instagram }, { i: 'youtube', k: 'YouTube', v: '@itaka_aps', href: SOCIAL.youtube }]
+  ? [{ ...i, i: 'instagram', href: SOCIAL.instagram }, { i: 'youtube', k: 'YouTube', v: '@itaka_aps', href: SOCIAL.youtube }, { i: 'facebook', k: 'Facebook', v: 'ItaKA APS', href: SOCIAL.facebook }]
   : [i]);
 const other: Lang = lang === 'it' ? 'en' : 'it';
 ---

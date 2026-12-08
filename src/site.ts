@@ -5,6 +5,7 @@ export const DRAFT = false;
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/itaka_aps/',
   youtube: 'https://www.youtube.com/@itaka_aps',
+  facebook: 'https://www.facebook.com/profile.php?id=61597223555196',
 };
 
 // Indirizzo del Google Form per la domanda di ammissione, nella forma
