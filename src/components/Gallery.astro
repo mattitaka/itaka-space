@@ -1,0 +1,98 @@
+---
+// Galleria di foto con apertura a schermo intero.
+// Senza JavaScript ogni anteprima apre la foto grande; con JavaScript si apre il visualizzatore
+// (frecce, tastiera, scorrimento col dito) e all'inizio si vedono solo le prime foto.
+import type { Lang } from '../i18n/ui';
+export interface GalleryItem { src: string; thumb: string; w: number; h: number; tw: number; th: number; alt: { it: string; en: string } }
+interface Props { items: GalleryItem[]; lang: Lang; first?: number }
+const { items, lang, first = 12 } = Astro.props;
+const L = lang === 'it'
+  ? { more: `Mostra tutte le ${items.length} foto`, dialog: 'Foto a schermo intero', close: 'Chiudi', prev: 'Foto precedente', next: 'Foto successiva', of: 'di' }
+  : { more: `Show all ${items.length} photos`, dialog: 'Full-screen photo', close: 'Close', prev: 'Previous photo', next: 'Next photo', of: 'of' };
+---
+<div class="gal" data-gal>
+  <ul class="gallery">
+    {items.map((g, i) => (
+      <li data-gal-more={i >= first ? '' : undefined}>
+        <a href={g.src} data-gal-item data-alt={g.alt[lang]}>
+          <img src={g.thumb} width={g.tw} height={g.th} alt={g.alt[lang]} loading="lazy" decoding="async" />
+        </a>
+      </li>
+    ))}
+  </ul>
+  {items.length > first && <p><button class="btn btn-outline" type="button" data-gal-toggle hidden>{L.more}</button></p>}
+  <dialog class="lightbox" aria-label={L.dialog} data-lightbox>
+    <figure class="lb-figure">
+      <img class="lb-img" alt="" draggable="false" data-lb-img />
+      <figcaption class="lb-cap"><span data-lb-alt></span> <span class="lb-count" data-lb-count></span></figcaption>
+    </figure>
+    <button class="lb-btn lb-prev" type="button" aria-label={L.prev} title={L.prev} data-lb-prev><span aria-hidden="true">‹</span></button>
+    <button class="lb-btn lb-next" type="button" aria-label={L.next} title={L.next} data-lb-next><span aria-hidden="true">›</span></button>
+    <button class="lb-btn lb-close" type="button" aria-label={L.close} title={L.close} data-lb-close><span aria-hidden="true">×</span></button>
+    <span hidden data-lb-of>{L.of}</span>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gal]').forEach((gal) => {
+    const links = Array.from(gal.querySelectorAll<HTMLAnchorElement>('[data-gal-item]'));
+    const toggle = gal.querySelector<HTMLButtonElement>('[data-gal-toggle]');
+    const dlg = gal.querySelector<HTMLDialogElement>('[data-lightbox]');
+    if (toggle) {
+      gal.classList.add('is-collapsed');
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        gal.classList.remove('is-collapsed');
+        toggle.closest('p')?.remove();
+        gal.querySelector<HTMLAnchorElement>('[data-gal-more] a')?.focus();
+      });
+    }
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const alt = dlg.querySelector<HTMLElement>('[data-lb-alt]')!;
+    const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
+    const of = dlg.querySelector<HTMLElement>('[data-lb-of]')!.textContent;
+    let i = 0, opener: HTMLElement | null = null;
+    const preload = (k: number) => { const a = links[(k + links.length) % links.length]; if (a) new Image().src = a.href; };
+    const show = (k: number) => {
+      i = (k + links.length) % links.length;
+      const a = links[i];
+      img.src = a.href;
+      img.alt = a.dataset.alt || '';
+      alt.textContent = a.dataset.alt || '';
+      count.textContent = `${i + 1} ${of} ${links.length}`;
+      preload(i + 1); preload(i - 1);
+    };
+    links.forEach((a, k) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      opener = a;
+      show(k);
+      dlg.showModal();
+      document.documentElement.classList.add('lb-open');
+    }));
+    dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));
+    dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    });
+    dlg.addEventListener('close', () => {
+      document.documentElement.classList.remove('lb-open');
+      img.removeAttribute('src');
+      // il focus torna sull'ultima foto vista, se è visibile nella griglia; altrimenti su quella da cui si è partiti
+      const last = links[i];
+      const hidden = gal.classList.contains('is-collapsed') && last?.closest('[data-gal-more]');
+      (hidden ? opener : last)?.focus();
+    });
+    let x0: number | null = null;
+    dlg.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    dlg.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    });
+  });
+</script>

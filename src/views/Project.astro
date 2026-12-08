@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import EmblemaUE from '../components/EmblemaUE.astro';
 import Icon from '../components/Icon.astro';
 import YouTube from '../components/YouTube.astro';
+import Gallery, { type GalleryItem } from '../components/Gallery.astro';
 import { rich, routes, type Lang } from '../i18n/ui';
 import { t } from '../data';
 interface Props { lang: Lang; project: 'heart' | 'fot' | 'edit' }
@@ -16,7 +17,9 @@ const fullTitle: string | undefined = (p as any).fullTitle;
 const enOnly = lang === 'it' ? 'Solo in inglese' : 'English only';
 // Facoltativi nei dati del progetto: video (id YouTube), galleria di foto con descrizione, scheda ufficiale Erasmus+.
 const videos: { id: string; title: string; poster?: string }[] = (p as any).videos ?? [];
-const gallery: { src: string; alt: string }[] = (p as any).gallery ?? [];
+// Le gallerie stanno in src/data/gallerie/<progetto>.json (generate dallo script delle foto).
+const galleries = import.meta.glob<GalleryItem[]>('../data/gallerie/*.json', { eager: true, import: 'default' });
+const gallery: GalleryItem[] = galleries[`../data/gallerie/${project}.json`] ?? [];
 const results: string | undefined = (p as any).results;
 ---
 <Base lang={lang} title={p.name} current={project} alternate={routes[other][project]} description={p.lead}>
@@ -37,7 +40,7 @@ const results: string | undefined = (p as any).results;
       <h2 class="heading">{lang === 'it' ? 'Immagini e video' : 'Photos and videos'}</h2>
       <div class="media">
         {videos.map((v) => <YouTube id={v.id} title={v.title} poster={v.poster} lang={lang} />)}
-        {gallery.length > 0 && <ul class="gallery">{gallery.map((g) => <li><img src={g.src} alt={g.alt} loading="lazy" decoding="async" /></li>)}</ul>}
+        {gallery.length > 0 && <Gallery items={gallery} lang={lang} />}
       </div>
     </section>
   )}
