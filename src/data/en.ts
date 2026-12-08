@@ -93,7 +93,7 @@ export const en = {
           "We played first, with exercises like Birdbox and In your shoes. Only then did four international teams design their own games, in a single day. On the last day: evaluation and Youthpass certificates.",
         ] },
         { label: "What remains", paras: [
-          "The toolkit “4 pieces of HEART”: five role-playing games, four by the partner teams and one by us, with the exercises and safety tools to run them. It is meant for anyone who facilitates groups of young people, no experience needed. Free, under a Creative Commons licence: download it below.",
+          "The toolkit “4 pieces of HEART”: five role-playing games, four by the partner teams and one by us, with the exercises and safety tools to run them. It is meant for anyone who facilitates groups of young people, no experience needed. Free, under a Creative Commons licence: browse or download it below.",
         ] },
       ],
       localTitle: "With us in Viterbo",
@@ -101,6 +101,13 @@ export const en = {
         ["La Tana degli Orchi", "Cultural gaming association", "", "/img/partner/tana-degli-orchi.png", "https://www.latanadegliorchi.it/"],
         ["Il Cosmonauta", "Arci club", "", "/img/partner/il-cosmonauta.png", "https://www.facebook.com/ilcosmonauta"],
       ],
+      flipTitle: "Browse the toolkit",
+      // Toolkit sfogliabile: immagini delle pagine generate dal PDF (public/img/progetti/heart/toolkit). Capitoli = pagine del PDF.
+      flipbook: {
+        pdf: "/documenti/HEART_toolkit.pdf", base: "/img/progetti/heart/toolkit/pagina-", pages: 44, width: 1100, height: 1559,
+        title: "4 pieces of HEART", docLang: "en",
+        chapters: [["Contents", 2], ["Introduction", 3], ["Foundations", 7], ["Playing safely", 11], ["Listen first", 16], ["Played at HEART", 17], ["Crafting a reality · the games", 23], ["Crafting a reality · design", 36], ["Games behind this toolkit", 42], ["Credits and references", 43]],
+      },
       downloads: [
         { title: "Toolkit · 4 pieces of HEART", lang: "en", text: "Five role-playing games, four by the partner teams and one by ItaKA, with the exercises and safety tools to run them. For anyone who facilitates groups of young people. No experience needed. Creative Commons BY-SA 4.0: use it, adapt it, share it, credit the source.", label: "Download the toolkit", meta: "PDF, 44 pages, 0.7 MB", href: "/documenti/HEART_toolkit.pdf" },
         { title: "Course infopack", lang: "en", text: "The pack sent to participants: objectives, programme, venue, costs and reimbursements.", label: "Download the infopack", meta: "PDF, 11 pages, 4.7 MB", href: "/documenti/HEART_infopack.pdf" },
@@ -159,6 +166,8 @@ export const en = {
       kind: "Staff mobility",
       fullTitle: "Expanding Digital Innovation & Theatre for Education",
       lead: "Digital innovation and theatre for adult education. Twenty-one members trained abroad and brought the new methods into our workshops.",
+      image: "/img/progetti/edit/copertina.webp",
+      imageAlt: "The EDIT logo, its letters filled with yellow, blue, pink and green photos, next to four mobility photos tinted in the same colours: a rehearsal room in Berlin, the group in front of the Guggenheim in Bilbao, four people below the Acropolis and the map of Europe at Centro San Luis.",
       facts: [
         { i: "sparkles", k: "What", v: "Courses and job shadowing on digital innovation, artificial intelligence and theatre in education." },
         { i: "map-pin", k: "Where", v: "Czech Republic, Germany, Greece, Slovakia and Spain." },
@@ -174,6 +183,23 @@ export const en = {
         { label: "What we learned", paras: [
           "Through structured courses and job shadowing with European organisations, we worked on two fronts. Digital: gamification and artificial intelligence in teaching. Theatre: Theatre of the Oppressed, to work with adults at risk of exclusion.",
           "We had already combined theatre and psychology with the Teatro Randagio company. EDIT gave us new tools to do it.",
+        ] },
+      ],
+      flowsTitle: "The six mobilities",
+      flowsNote: "Some members took part in more than one mobility.",
+      flows: [
+        { place: "Ružomberok", country: "Slovakia", type: "Course", dates: "19–24 November 2025", host: "LeanUP", topic: "Erasmus+ project management, accounting for associations and strategic development.", people: "3 people" },
+        { place: "Berlin", country: "Germany", type: "Job shadowing", dates: "17–24 September 2026", host: "LAFT Berlin, the regional association of independent performing arts", topic: "Theatre of the Oppressed with the KURINGA method, dance theatre, improvisation, community theatre and senior theatre groups.", people: "7 people" },
+        { place: "Prague", country: "Czech Republic", type: "Course", dates: "5–10 October 2026", host: "Europass Teacher Academy", topic: "Art, music and dance therapy for an inclusive classroom.", people: "3 people" },
+        { place: "Athens", country: "Greece", type: "Course", dates: "19–24 October 2026", host: "Europass Teacher Academy", topic: "Creating teaching content with artificial intelligence.", people: "3 people" },
+        { place: "Bilbao", country: "Spain", type: "Job shadowing", dates: "26–30 October 2026", host: "Centro San Luis", topic: "The Basque ETHAZI model of challenge-based learning, with gamification, extended reality, 3D printing, robotics, podcasting and a project on student wellbeing.", people: "8 people" },
+        { place: "Bilbao", country: "Spain", type: "Course", dates: "October 2026", host: "", topic: "Gamification and game design in teaching.", people: "4 people" },
+      ],
+      storyAfter: [
+        { label: "What came next", paras: [
+          "Back home, those who had travelled told our staff and volunteers what they had seen and learned, in sharing sessions.",
+          "New workshops grew out of those sessions. Digital: gamification, digital tools and artificial intelligence. Theatre: Theatre of the Oppressed and community theatre.",
+          "EDIT also pushed us one step further. On 27 September 2026, with the project still running, we applied for the Erasmus+ accreditation in adult education (KA120-ADU): we want training abroad for our staff to become a regular activity.",
         ] },
       ],
       ente: "the Erasmus+ National Agency INDIRE",

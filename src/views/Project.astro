@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import YouTube from '../components/YouTube.astro';
 import Gallery, { type GalleryItem } from '../components/Gallery.astro';
 import PartnerGrid from '../components/PartnerGrid.astro';
+import Flipbook, { type FlipbookData } from '../components/Flipbook.astro';
 import { rich, routes, type Lang } from '../i18n/ui';
 import { t } from '../data';
 interface Props { lang: Lang; project: 'heart' | 'fot' | 'edit' }
@@ -29,6 +30,14 @@ const story: { label: string; paras: string[] }[] = (p as any).story ?? [];
 // Realtà del territorio che hanno collaborato al progetto: [nome, descrizione, '', logo, sito].
 const local: string[][] = (p as any).local ?? [];
 const localTitle: string | undefined = (p as any).localTitle;
+// Mobilità del progetto (EDIT): luogo, tipo, date, ente ospitante, tema, persone; poi le sezioni che chiudono il racconto.
+type Flow = { place: string; country: string; type: string; dates: string; host: string; topic: string; people: string };
+const flows: Flow[] = (p as any).flows ?? [];
+const flowsTitle: string | undefined = (p as any).flowsTitle;
+const flowsNote: string | undefined = (p as any).flowsNote;
+const flipbook: FlipbookData | undefined = (p as any).flipbook;
+const flipTitle: string | undefined = (p as any).flipTitle;
+const storyAfter: { label: string; paras: string[] }[] = (p as any).storyAfter ?? [];
 ---
 <Base lang={lang} title={p.name} current={project} alternate={routes[other][project]} description={p.lead} theme={project}>
   <header class="page-head">
@@ -56,6 +65,29 @@ const localTitle: string | undefined = (p as any).localTitle;
       <div class="prose">{sec.paras.map((para) => <p set:html={rich(para)} />)}</div>
     </section>
   ))}
+  {flows.length > 0 && (
+    <section class="section">
+      <h2 class="heading">{flowsTitle}</h2>
+      <ol class="flows">
+        {flows.map((f) => (
+          <li class="flow">
+            <p class="flow-meta"><span>{f.dates}</span><span class="flow-type">{f.type}</span></p>
+            <h3>{f.place} <span class="muted">· {f.country}</span></h3>
+            {f.host && <p class="flow-host">{f.host}</p>}
+            <p>{f.topic}</p>
+            <p class="muted small">{f.people}</p>
+          </li>
+        ))}
+      </ol>
+      {flowsNote && <p class="muted small">{flowsNote}</p>}
+    </section>
+  )}
+  {storyAfter.map((sec) => (
+    <section class="section">
+      <h2 class="heading">{sec.label}</h2>
+      <div class="prose">{sec.paras.map((para) => <p set:html={rich(para)} />)}</div>
+    </section>
+  ))}
   {local.length > 0 && (
     <section class="section">
       <h2 class="heading">{localTitle}</h2>
@@ -78,6 +110,12 @@ const localTitle: string | undefined = (p as any).localTitle;
         )}
         {gallery.length > 0 && <Gallery items={gallery} lang={lang} />}
       </div>
+    </section>
+  )}
+  {flipbook && (
+    <section class="section">
+      <h2 class="heading">{flipTitle}</h2>
+      <Flipbook data={flipbook} lang={lang} />
     </section>
   )}
   {dls.length > 0 && (
