@@ -24,7 +24,7 @@ export const it = {
       { icon: "flag", n: "2023", t: "l’anno in cui nasciamo" },
       { icon: "sparkles", n: "3", t: "progetti Erasmus+ tra il 2025 e il 2026" },
       { icon: "users", n: "229", t: "persone raggiunte" },
-      { icon: "plane", n: "21", t: "associati formati all’estero" },
+      { icon: "plane", n: "24", t: "mobilità all’estero per formare lo staff" },
     ],
     projectsTitle: "I nostri progetti",
     projectsMore: "Tutti i progetti",
@@ -166,14 +166,14 @@ export const it = {
       name: "EDIT",
       kind: "Mobilità dello staff",
       fullTitle: "Expanding Digital Innovation & Theatre for Education",
-      lead: "Innovazione digitale e teatro per l’educazione degli adulti. Ventuno associati si sono formati all’estero e hanno portato i nuovi metodi nei nostri laboratori.",
+      lead: "Innovazione digitale e teatro per l’educazione degli adulti. Con 24 mobilità all’estero ci siamo formati su metodi nuovi e li abbiamo portati nei nostri laboratori.",
       image: "/img/progetti/edit/copertina.webp",
       imageAlt: "Il logo di EDIT, con le lettere riempite di foto gialle, blu, rosa e verdi, accanto a quattro foto delle mobilità colorate negli stessi toni: una sala prove a Berlino, il gruppo davanti al Guggenheim di Bilbao, quattro persone sotto l’Acropoli e la mappa d’Europa del Centro San Luis.",
       facts: [
         { i: "sparkles", k: "Cosa", v: "Corsi e job shadowing su innovazione digitale, intelligenza artificiale e teatro nell’educazione." },
         { i: "map-pin", k: "Dove", v: "Repubblica Ceca, Germania, Grecia, Slovacchia e Spagna." },
         { i: "calendar", k: "Quando", v: "Giugno 2025 – novembre 2026." },
-        { i: "users", k: "Chi", v: "21 associati, 24 mobilità individuali in sei flussi." },
+        { i: "users", k: "Chi", v: "24 mobilità individuali, in sei flussi." },
         { i: "lightbulb", k: "Cosa ne è uscito", v: "Gamification, strumenti digitali e IA, Teatro dell’Oppresso: oggi fanno parte dei nostri laboratori di alfabetizzazione digitale e di teatro." },
       ],
       story: [
@@ -188,7 +188,6 @@ export const it = {
       ],
       // Le sei mobilità: date, enti e temi da Europass, attestati, infopack e accordi di apprendimento; persone dalle cartelle dei partecipanti.
       flowsTitle: "Le sei mobilità",
-      flowsNote: "Alcuni associati hanno partecipato a più di una mobilità.",
       flows: [
         { place: "Ružomberok", country: "Slovacchia", type: "Corso", dates: "19–24 novembre 2025", host: "LeanUP", topic: "Gestione dei progetti Erasmus+, contabilità per le associazioni e sviluppo strategico.", people: "3 persone" },
         { place: "Berlino", country: "Germania", type: "Job shadowing", dates: "17–24 settembre 2026", host: "LAFT Berlin, l’associazione regionale delle arti performative indipendenti", topic: "Teatro dell’Oppresso con il metodo KURINGA, teatro-danza, improvvisazione, teatro di comunità e gruppi teatrali di anziani.", people: "7 persone" },

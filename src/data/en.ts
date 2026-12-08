@@ -24,7 +24,7 @@ export const en = {
       { icon: "flag", n: "2023", t: "the year we started" },
       { icon: "sparkles", n: "3", t: "Erasmus+ projects in 2025–2026" },
       { icon: "users", n: "229", t: "people reached" },
-      { icon: "plane", n: "21", t: "members trained abroad" },
+      { icon: "plane", n: "24", t: "staff mobilities abroad" },
     ],
     projectsTitle: "Our projects",
     projectsMore: "All projects",
@@ -165,14 +165,14 @@ export const en = {
       name: "EDIT",
       kind: "Staff mobility",
       fullTitle: "Expanding Digital Innovation & Theatre for Education",
-      lead: "Digital innovation and theatre for adult education. Twenty-one members trained abroad and brought the new methods into our workshops.",
+      lead: "Digital innovation and theatre for adult education. Through 24 mobilities abroad we trained in new methods and brought them into our workshops.",
       image: "/img/progetti/edit/copertina.webp",
       imageAlt: "The EDIT logo, its letters filled with yellow, blue, pink and green photos, next to four mobility photos tinted in the same colours: a rehearsal room in Berlin, the group in front of the Guggenheim in Bilbao, four people below the Acropolis and the map of Europe at Centro San Luis.",
       facts: [
         { i: "sparkles", k: "What", v: "Courses and job shadowing on digital innovation, artificial intelligence and theatre in education." },
         { i: "map-pin", k: "Where", v: "Czech Republic, Germany, Greece, Slovakia and Spain." },
         { i: "calendar", k: "When", v: "June 2025 – November 2026." },
-        { i: "users", k: "Who", v: "21 members, 24 individual mobilities in six flows." },
+        { i: "users", k: "Who", v: "24 individual mobilities, in six flows." },
         { i: "lightbulb", k: "What came out of it", v: "Gamification, digital tools and AI, Theatre of the Oppressed: they are now part of our digital literacy and theatre workshops." },
       ],
       story: [
@@ -186,7 +186,6 @@ export const en = {
         ] },
       ],
       flowsTitle: "The six mobilities",
-      flowsNote: "Some members took part in more than one mobility.",
       flows: [
         { place: "Ružomberok", country: "Slovakia", type: "Course", dates: "19–24 November 2025", host: "LeanUP", topic: "Erasmus+ project management, accounting for associations and strategic development.", people: "3 people" },
         { place: "Berlin", country: "Germany", type: "Job shadowing", dates: "17–24 September 2026", host: "LAFT Berlin, the regional association of independent performing arts", topic: "Theatre of the Oppressed with the KURINGA method, dance theatre, improvisation, community theatre and senior theatre groups.", people: "7 people" },
