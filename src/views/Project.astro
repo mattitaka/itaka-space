@@ -28,7 +28,14 @@ const results: string | undefined = (p as any).results;
     <h1 class="title">{p.name}</h1>
     {fullTitle && <p class="kicker" lang="en">{fullTitle}</p>}
     <p class="lead">{p.lead}</p>
-    {(p as any).image && <img class="project-image" src={(p as any).image} alt={(p as any).imageAlt} width="1600" height="900" decoding="async" />}
+    {(p as any).coverVideo ? (
+      <figure class="cover-video" data-cover-video>
+        <video class="project-image" muted loop playsinline preload="metadata" poster={(p as any).coverPoster} aria-label={(p as any).coverAlt} width="1600" height="900">
+          <source src={(p as any).coverVideo} type="video/mp4" />
+        </video>
+        <button class="cv-toggle" type="button" hidden data-label-pause={lang === 'it' ? 'Metti in pausa il video' : 'Pause video'} data-label-play={lang === 'it' ? 'Riproduci il video' : 'Play video'}><span aria-hidden="true"></span></button>
+      </figure>
+    ) : (p as any).image && <img class="project-image" src={(p as any).image} alt={(p as any).imageAlt} width="1600" height="900" decoding="async" />}
   </header>
   <section class="section">
     <div class="keyfacts">
@@ -73,3 +80,24 @@ const results: string | undefined = (p as any).results;
     <p><a class="textlink" href={routes[lang].projects}>{c.back}</a></p>
   </section>
 </Base>
+
+<script>
+  // Video di copertina: parte da solo senza audio, tranne con "riduci movimento" (resta la foto).
+  // Il pulsante permette sempre di fermarlo o farlo ripartire.
+  document.querySelectorAll<HTMLElement>('[data-cover-video]').forEach((box) => {
+    const v = box.querySelector('video')!;
+    const b = box.querySelector<HTMLButtonElement>('.cv-toggle')!;
+    const sync = () => {
+      const playing = !v.paused;
+      b.classList.toggle('is-playing', playing);
+      const label = playing ? b.dataset.labelPause! : b.dataset.labelPlay!;
+      b.setAttribute('aria-label', label); b.title = label;
+    };
+    b.hidden = false;
+    b.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); });
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) v.play().catch(() => {});
+    sync();
+  });
+</script>

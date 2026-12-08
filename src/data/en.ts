@@ -93,6 +93,9 @@ export const en = {
       name: "Fields of Tomorrow",
       image: "/img/progetti/fields-of-tomorrow.jpg",
       imageAlt: "Illustration: young people sitting on the grass looking at a map, with the hills of Tuscia at sunset behind them.",
+      coverVideo: "/img/progetti/fot/copertina.mp4",
+      coverPoster: "/img/progetti/fot/copertina.webp",
+      coverAlt: "Video: the Fields of Tomorrow participants in ItaKA T-shirts gathering for the group photo under an arcade.",
       kind: "Youth exchange",
       lead: "Discussing the impact of food culture on climate change.",
       facts: [

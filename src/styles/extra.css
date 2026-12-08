@@ -200,3 +200,12 @@ html.lb-open { overflow: hidden; }
   .lightbox[open] .lb-img { animation: lb-in 0.25s ease both; }
 }
 @keyframes lb-in { from { opacity: 0; transform: scale(0.98); } }
+
+/* video di copertina nella pagina progetto */
+.cover-video { position: relative; margin: 1rem 0 0; max-width: 60rem; }
+.cover-video .project-image { margin-top: 0; display: block; background: #101923; }
+.cv-toggle { position: absolute; right: 0.9rem; bottom: 0.9rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border: 1.5px solid rgba(255,255,255,0.8); border-radius: 50%; background: rgba(16,25,35,0.65); color: #ffffff; cursor: pointer; }
+.cv-toggle:hover, .cv-toggle:focus-visible { background: #ffffff; color: #101923; }
+.cv-toggle:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.cv-toggle span { width: 0; height: 0; margin-left: 0.2rem; border-left: 0.75rem solid currentColor; border-top: 0.45rem solid transparent; border-bottom: 0.45rem solid transparent; }
+.cv-toggle.is-playing span { margin-left: 0; width: 0.7rem; height: 0.85rem; border: 0; border-left: 0.22rem solid currentColor; border-right: 0.22rem solid currentColor; }
