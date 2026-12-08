@@ -17,6 +17,11 @@ const news = defineCollection({
       alt: z.string().optional().nullable(),
       consenso_foto: z.boolean().optional().nullable(),
       traduzione: z.string().optional().nullable(),
+      // Video di YouTube da mostrare in fondo alla news: link (o codice) e titolo.
+      video: z
+        .array(z.object({ link: z.string().min(5, 'Serve il link del video'), titolo: z.string().min(2, 'Serve il titolo del video') }))
+        .optional()
+        .nullable(),
     })
     .superRefine((v, ctx) => {
       if (v.immagine) {

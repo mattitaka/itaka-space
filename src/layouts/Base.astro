@@ -252,5 +252,17 @@ const altUrl = new URL(alternate, Astro.site);
         });
       })();
     </script>
+    <script is:inline>
+      // Miniature di YouTube: se la versione grande non esiste, YouTube risponde con un riquadro grigio di 120 px; si torna a quella media.
+      document.addEventListener('load', function (e) {
+        var i = e.target;
+        if (i && i.tagName === 'IMG' && i.hasAttribute('data-yt-thumb') && i.naturalWidth <= 120) { i.removeAttribute('srcset'); i.src = i.getAttribute('data-yt-thumb'); i.removeAttribute('data-yt-thumb'); }
+      }, true);
+      // Se le miniature sono bloccate (rete o estensioni del browser), resta il riquadro scuro con titolo e pulsante, senza icona di immagine rotta.
+      document.addEventListener('error', function (e) {
+        var i = e.target;
+        if (i && i.tagName === 'IMG' && i.closest && i.closest('.yt-play')) i.style.visibility = 'hidden';
+      }, true);
+    </script>
   </body>
 </html>

@@ -50,6 +50,19 @@ content:
       - name: traduzione
         label: Traduzione (facoltativa) · nome del file della stessa news nell'altra lingua, senza .md (es. 2026-12-08-our-youtube-channel-is-live)
         type: string
+      - name: video
+        label: Video di YouTube (facoltativi) · compaiono in fondo alla news
+        type: object
+        list: true
+        fields:
+          - name: link
+            label: Link del video su YouTube
+            type: string
+            required: true
+          - name: titolo
+            label: Titolo del video
+            type: string
+            required: true
       - name: body
         label: Testo
         type: rich-text

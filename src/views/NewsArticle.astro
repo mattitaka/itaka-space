@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { translationOf } from '../lib/news';
 import Base from '../layouts/Base.astro';
+import YouTube from '../components/YouTube.astro';
 import { formatDate, routes, type Lang } from '../i18n/ui';
 import { t } from '../data';
 interface Props { lang: Lang; entry: CollectionEntry<'news'> }
@@ -28,6 +29,14 @@ const alt = `${routes[other].news}${tr ? tr.id : entry.id}/`;
         <figure><img src={d.immagine} alt={d.alt ?? ''} loading="lazy" decoding="async" /></figure>
       )}
       <Content />
+      {d.video && d.video.length > 0 && (
+        <div class="yt-group">
+          <div class="yt-grid">
+            {d.video.map((v) => <YouTube id={v.link} title={v.titolo} lang={lang} note={false} />)}
+          </div>
+          <p class="muted small">{lang === 'it' ? 'Le anteprime arrivano da YouTube; ogni video si carica solo quando lo avvii.' : 'The previews come from YouTube; each video loads only when you start it.'}</p>
+        </div>
+      )}
     </article>
     <p style="grid-column: 1 / -1"><a class="textlink" href={routes[lang].news}>{c.back}</a></p>
   </section>

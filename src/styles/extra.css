@@ -223,3 +223,18 @@ html.lb-open { overflow: hidden; }
 .kicker { color: var(--accent, inherit); }
 .heading::after { background: var(--leaf, var(--accent, var(--ink))); }
 .keyfacts .icon { color: var(--accent, currentColor); }
+
+/* video di YouTube in griglia (pagina del progetto e news) */
+.yt-group { display: grid; gap: 1rem; min-width: 0; }
+.yt-group-title { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.yt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 44rem) { .yt-grid { grid-template-columns: 1fr; } }
+.yt-play img { opacity: 1; }
+.yt-play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 14, 20, 0.75), rgba(10, 14, 20, 0) 55%); pointer-events: none; }
+.yt-title { z-index: 1; }
+.yt-icon { z-index: 1; transition: transform 0.2s ease; }
+.yt-play:hover .yt-icon, .yt-play:focus-visible .yt-icon { transform: scale(1.08); }
+.article .yt-group { margin-top: 2rem; }
+.article .yt-grid figure { margin-block: 0; }
+.article .yt-grid figcaption { margin-top: 0; }
+.article .yt-group > p { margin-top: 0; }

@@ -1,16 +1,22 @@
 ---
-// Video di YouTube caricato solo al clic (youtube-nocookie): prima del clic non parte nessuna richiesta a Google.
-// Nessuna anteprima da YouTube: si può indicare un'immagine propria (poster) ospitata sul sito.
-interface Props { id: string; title: string; lang: 'it' | 'en'; poster?: string }
-const { id, title, lang, poster } = Astro.props;
+// Video di YouTube. L'anteprima è la miniatura di YouTube (i.ytimg.com): si carica con la pagina, quindi Google riceve
+// la visita anche senza clic (è scritto nella pagina Privacy). Il video vero e proprio si carica solo al clic, da youtube-nocookie.com.
+// "id" accetta il codice del video o un link (youtube.com/watch?v=…, youtu.be/…, /shorts/…, /embed/…).
+import { ytId } from '../lib/youtube';
+interface Props { id: string; title: string; lang: 'it' | 'en'; duration?: string; poster?: string; note?: boolean }
+const { title, lang, duration, poster, note = true } = Astro.props;
+const id = ytId(Astro.props.id);
 const label = lang === 'it' ? `Guarda il video: ${title}` : `Watch the video: ${title}`;
-const note = lang === 'it' ? 'Il video si carica da YouTube solo quando lo avvii.' : 'The video loads from YouTube only when you start it.';
+const noteText = lang === 'it' ? 'Il video si carica da YouTube solo quando lo avvii.' : 'The video loads from YouTube only when you start it.';
+const thumb = (s: string) => `https://i.ytimg.com/vi/${id}/${s}.jpg`;
 ---
 <figure class="yt">
   <button type="button" class="yt-play" data-yt={id} data-title={title} aria-label={label}>
-    {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+    {poster
+      ? <img src={poster} alt="" loading="lazy" decoding="async" />
+      : <img src={thumb('hqdefault')} srcset={`${thumb('hqdefault')} 480w, ${thumb('maxresdefault')} 1280w`} sizes="(min-width: 60rem) 36rem, 100vw" alt="" loading="lazy" decoding="async" data-yt-thumb={thumb('hqdefault')} width="1280" height="720" />}
     <span class="yt-title" aria-hidden="true">{title}</span>
     <span class="yt-icon" aria-hidden="true"></span>
   </button>
-  <figcaption class="muted small">{title} · {note}</figcaption>
+  <figcaption class="muted small">{title}{duration && ` · ${duration}`}{note && ` · ${noteText}`}</figcaption>
 </figure>
