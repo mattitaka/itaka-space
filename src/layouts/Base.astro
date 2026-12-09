@@ -149,8 +149,8 @@ const altUrl = new URL(alternate, Astro.site);
           window.addEventListener('resize', layout);
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
           layout();
-          // Rullino di foto dentro le lettere: all'inizio le lettere sono ingrandite e le foto si riconoscono;
-          // il logotipo torna alla misura normale in 2,6 secondi e il ritmo accelera (da circa 3 foto al secondo a 12),
+          // Rullino di foto dentro le lettere: si parte con lo zoom sulle lettere KA, poi il logotipo si allontana
+          // e da sinistra entrano A, T e I, fino alla misura normale in 2,6 secondi; il ritmo accelera (da circa 3 foto al secondo a 12),
           // così l'area che cambia in fretta resta piccola. Riparte ogni volta che si torna in cima alla home,
           // con foto sempre nuove finché non sono passate tutte. Mai con il risparmio dati.
           (function () {
@@ -174,13 +174,16 @@ const altUrl = new URL(alternate, Astro.site);
             }
             var token = 0, active = false, raf = 0, away = false, back = 0;
             var hold = 700, dur = 2600;
+            // posizione delle lettere KA nel logotipo (unità del viewBox 660 × 155): da x 361 a x 660, centro a x 510,5
+            var KA_W = 299, KA_C = 510.5 / 660;
+            function place(s, tx) { svg.style.transform = 'translate(' + tx.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')'; }
             function show(url) { img.setAttribute('href', url); img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url); }
             function stop() {
               if (!active) return; active = false;
               var my = ++token;
               cancelAnimationFrame(raf);
               svg.style.transition = 'transform 0.45s ease';
-              svg.style.transform = 'scale(1)';
+              place(1, 0);
               g.classList.add('is-gone');
               setTimeout(function () { if (my !== token) return; svg.style.transition = ''; svg.style.transform = ''; root.classList.remove('reel-on'); g.classList.remove('is-on', 'is-gone'); }, 800);
             }
@@ -188,17 +191,19 @@ const altUrl = new URL(alternate, Astro.site);
               var my = ++token; active = true;
               cancelAnimationFrame(raf);
               var urls = batch(20), ready = [], started = false;
-              var S0 = Math.max(2.2, Math.min(7, (window.innerHeight * 0.62) / (bw * 155 / 660)));
+              // ingrandimento che fa stare KA nello schermo (90% della larghezza, 70% dell'altezza libera)
+              var S0 = Math.max(1.6, Math.min((window.innerWidth * 0.9) / (bw * KA_W / 660), ((window.innerHeight - H) * 0.7) / (bw * 155 / 660)));
+              var tx0 = (0.5 - KA_C) * bw;
               g.classList.remove('is-on', 'is-gone');
               root.classList.add('reel-on');
-              svg.style.transformOrigin = '50% 50%';
+              svg.style.transformOrigin = (KA_C * 100).toFixed(2) + '% 50%';
               svg.style.transition = soft ? 'transform 0.45s ease' : '';
-              svg.style.transform = 'scale(' + S0 + ')';
+              place(S0, tx0);
               function zoom(t0) {
                 return function frame(now) {
                   if (my !== token) return;
-                  var p = clamp((now - t0 - hold) / dur);
-                  svg.style.transform = 'scale(' + (S0 + (1 - S0) * easeIO(p)).toFixed(4) + ')';
+                  var p = clamp((now - t0 - hold) / dur), e = easeIO(p);
+                  place(S0 + (1 - S0) * e, tx0 * (1 - e));
                   if (p < 1) raf = requestAnimationFrame(frame);
                 };
               }
