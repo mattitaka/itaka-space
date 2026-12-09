@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 import Logo from '../components/Logo.astro';
 import { ui, nav, type Lang, type RouteKey } from '../i18n/ui';
 import { t } from '../data';
-import { DRAFT, SOCIAL } from '../site';
+import { DRAFT, SOCIAL, GOATCOUNTER } from '../site';
 // theme: tema di colori della pagina (i progetti: heart, fot, edit)
 interface Props { lang: Lang; title?: string; description?: string; current?: RouteKey; alternate: string; intro?: boolean; theme?: string }
 const { lang, title, description, current, alternate, intro = false, theme } = Astro.props;
@@ -62,6 +62,7 @@ const altUrl = new URL(alternate, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content={canonical} />
     {DRAFT && <meta name="robots" content="noindex" />}
+    {GOATCOUNTER && <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
     {current === 'home' && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
     <script is:inline>
       // Cambio pagina: verso una voce più a destra nel menu la pagina entra da destra, verso una più a sinistra da sinistra.

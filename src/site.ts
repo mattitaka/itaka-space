@@ -16,3 +16,8 @@ export const NEWSLETTER_URL = '';
 // https://docs.google.com/forms/d/e/.../viewform?embedded=true
 // Finché è vuoto, la pagina Partecipa mostra l'invito a scrivere a ciao@itaka.space.
 export const MEMBERSHIP_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc_x89VugQcQMdAFFATiZYofYeUsFhWKOUKJPZRl8oIKirXcA/viewform?embedded=true';
+
+// Statistiche delle visite con GoatCounter (senza cookie, l'indirizzo IP non viene conservato).
+// Inserisci il codice del sito, cioè la prima parte di https://CODICE.goatcounter.com.
+// Finché è vuoto, lo script non viene caricato.
+export const GOATCOUNTER = 'itaka';

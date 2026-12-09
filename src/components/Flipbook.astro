@@ -57,7 +57,7 @@ const L = {
     <button class="fb-btn fb-full" type="button" data-full hidden>{L.full}</button>
   </div>
   <figcaption class="muted small">
-    <span class="fb-hint" hidden>{L.hint} </span>{L.note} <a href={data.pdf}>{L.open}</a>
+    <span class="fb-hint" hidden>{L.hint} </span>{L.note} <a href={data.pdf} data-goatcounter-click={`pdf-${data.pdf.split('/').pop()}`} data-goatcounter-title={data.title}>{L.open}</a>
   </figcaption>
 </figure>
 

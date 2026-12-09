@@ -128,7 +128,7 @@ const storyAfter: { label: string; paras: string[] }[] = (p as any).storyAfter ?
             <h3>{d.title}{d.lang === 'en' && lang === 'it' && d.href.includes('toolkit') && <span class="badge" lang="it">{enOnly}</span>}{d.lang === 'en' && lang === 'en' && d.href.includes('toolkit') && <span class="badge">{enOnly}</span>}</h3>
             <div class="dl-body">
               <p set:html={rich(d.text)} />
-              <p class="actions"><a class="btn" href={d.href} download>{d.label}</a><span class="muted small">{d.meta}</span></p>
+              <p class="actions"><a class="btn" href={d.href} download data-goatcounter-click={`download-${d.href.split('/').pop()}`} data-goatcounter-title={d.title}>{d.label}</a><span class="muted small">{d.meta}</span></p>
             </div>
           </div>
         ))}
