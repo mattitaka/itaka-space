@@ -25,7 +25,7 @@ export const nav: RouteKey[] = ['about', 'projects', 'partners', 'news', 'join',
 export const ui = {
   it: {
     htmlLang: 'it',
-    nav: { about: 'Chi siamo', projects: 'Progetti', partners: 'Partner', news: 'News', join: 'Partecipa', support: 'Sostienici', contact: 'Contatti', transparency: 'Trasparenza', privacy: 'Privacy', cooperate: 'Progetta con noi' } as Record<string, string>,
+    nav: { about: 'Chi siamo', projects: 'Progetti', partners: 'Partner', news: 'Notizie', join: 'Partecipa', support: 'Sostienici', contact: 'Contatti', transparency: 'Trasparenza', privacy: 'Privacy', cooperate: 'Progetta con noi' } as Record<string, string>,
     skip: 'Vai al contenuto',
     menu: 'Menu',
     otherLang: 'English',

@@ -1,23 +1,23 @@
 // English site copy.
-// Revision of 8/12/2026: copy trimmed (about half on the general pages); privacy and transparency edited for style only;
-// project pages expanded from the infopacks (HEART, Fields of Tomorrow) and from the application (EDIT).
+// Revision of 9/12/2026: copy rewritten with ItaKA's voice guide (project docs, guida-di-voce-itaka.md):
+// "we" and "you", the territory only in positive terms, same voice as the Italian. Privacy and transparency unchanged.
 export const en = {
   meta: {
-    description: "ItaKA APS is a non-profit association in Tuscia, central Italy. Youth exchanges, training and Erasmus+ projects.",
+    description: "ItaKA APS, a non-profit association in Tuscia, central Italy: youth exchanges, training and Erasmus+ projects with young people and adults.",
   },
   home: {
     title: "Back to where you've yet to go.",
-    subtitle: "A non-profit association in Tuscia, central Italy. Non-formal education with young people and adults, at home and abroad.",
+    subtitle: "We are an association in Tuscia, central Italy. With young people and adults we are building a place where you feel at home and create together, here and across Europe.",
     journeyFrom: "Tuscia",
     journeyTo: "Europe",
     ctaPrimary: "Get involved",
     ctaSecondary: "See our projects",
-    pillarsTitle: "What we promote",
+    pillarsTitle: "What moves us",
     pillars: [
-      { icon: "megaphone", word: "Active citizenship", text: "Taking part in community life, from your village to Europe." },
-      { icon: "heart-handshake", word: "Inclusion", text: "Room for people with fewer opportunities, starting with rural areas." },
-      { icon: "leaf", word: "Environment", text: "Understanding a changing climate and what each of us can do." },
-      { icon: "lightbulb", word: "Learning by doing", text: "Roleplay, simulation, theatre." },
+      { icon: "megaphone", word: "Active citizenship", text: "Having your say where you live: in your village, your town, in Europe." },
+      { icon: "heart-handshake", word: "Inclusion", text: "A place for people who usually stay on the outside." },
+      { icon: "leaf", word: "Environment", text: "Understanding a changing climate, and what you can do." },
+      { icon: "lightbulb", word: "Learning by doing", text: "Role-playing games, simulations, theatre: you learn by putting yourself in the game." },
     ],
     factsTitle: "Key facts",
     facts: [
@@ -36,21 +36,21 @@ export const en = {
   about: {
     title: "About us",
     intro: [
-      "ItaKA is a non-profit association: non-formal education, youth work, international mobility.",
-      "We learn by doing: roleplay, gamification, theatre.",
+      "We are a non-profit association in Tuscia. We do non-formal education with young people and adults, and take them to meet the rest of Europe.",
+      "We learn by doing: role-playing games, theatre, play as a method.",
     ],
     sections: [
-      { label: "The name", paras: ["Ulysses spends his life looking for the way home. We used to be called UliXes, like the journey. Since 2026 we are ItaKA, like the destination: the place you have never been and want to go back to."] },
-      { label: "Where we work", paras: ["In Tuscia, around Viterbo. A land rich in history, but in the villages chances are few and trains often don’t reach them. From here we work with partners across Europe."] },
-      { label: "Where we are heading", paras: ["We want to bring these methods into public life: participation processes, proposals for decision-makers, training for people who facilitate assemblies and forum theatre."] },
+      { label: "The name", paras: ["Until March 2026 we were called UliXes, like someone on a journey. Today we are ItaKA, like the place you come back to. Ours, though, is not on any map.", "It is the place where you feel good for a moment, an evening or a trip, and where you would like to stay. We are building it: a place where you feel at home and can be yourself."] },
+      { label: "Where we work", paras: ["In Tuscia, around Viterbo: hill towns, lakes, woods and history around every corner. This is where we set out from and where we come back to, with partners across Europe."] },
+      { label: "Where we are heading", paras: ["We want to bring what we do in our workshops into public life: participation processes, proposals for local government, training for people who run assemblies and forum theatre."] },
     ],
     valuesLabel: "What we care about",
     values: [
       { icon: "landmark", b: "Participation", t: "Deciding together, starting from where you live." },
-      { icon: "map", b: "Common spaces", t: "Bringing abandoned public places back to life." },
-      { icon: "heart", b: "Relationships", t: "Emotional education, respect, no discrimination." },
+      { icon: "map", b: "Common spaces", t: "Reopening public places and filling them with people." },
+      { icon: "heart", b: "Relationships", t: "Getting on well with others: emotional education, respect, no discrimination." },
       { icon: "leaf", b: "Environment", t: "Concrete action for the climate." },
-      { icon: "search-check", b: "Critical thinking", t: "Digital tools and artificial intelligence, used with judgement." },
+      { icon: "search-check", b: "Critical thinking", t: "Using digital tools and artificial intelligence while thinking for yourself." },
       { icon: "door-open", b: "Inclusion", t: "Open doors for people with fewer opportunities." },
     ],
     peopleLabel: "The people",
@@ -61,11 +61,11 @@ export const en = {
       { photo: "/img/team/simeon.jpg", name: "Simeon John Scanlon", role: "Facilitator and project manager." },
       { name: "Linda Virgilio", role: "Project manager." },
     ],
-    closing: "Join us.",
+    closing: "We are still building the place. Come and give us a hand.",
   },
   projectsIndex: {
     title: "Projects",
-    intro: "Three Erasmus+ projects in 2025–2026, coordinated under our former name, UliXes APS.",
+    intro: "Three Erasmus+ projects in 2025–2026. We coordinated them when we were still called UliXes APS.",
     more: "See the project",
   },
   projects: {
@@ -75,25 +75,25 @@ export const en = {
       image: "/img/progetti/heart.jpg",
       imageAlt: "Illustration: a group of people around a table playing a role-playing game with dice, character sheets and theatre masks.",
       kind: "Training for youth workers",
-      lead: "How can play help young people talk about relationships, emotions, identity and the body? We spent six days on it with youth workers from five countries.",
+      lead: "Can play help young people talk about relationships, emotions, identity and the body? For six days we explored that question with youth workers from five countries.",
       facts: [
         { i: "sparkles", k: "What", v: "A course on affective and relational education through narrative role-playing games." },
         { i: "map-pin", k: "Where", v: "Viterbo, Italy, Hotel Tuscia." },
         { i: "calendar", k: "When", v: "23–28 April 2026." },
-        { i: "users", k: "Who", v: "23 youth workers from Armenia, Italy, Lithuania, North Macedonia and Slovakia." },
-        { i: "lightbulb", k: "What came out of it", v: "Four games designed in one day by international teams, and a toolkit that collects them." },
+        { i: "users", k: "Who", v: "23 people from Armenia, Italy, Lithuania, North Macedonia and Slovakia." },
+        { i: "lightbulb", k: "What came out of it", v: "Four games invented in one day by international teams. The toolkit that collects them adds a fifth one, ours." },
       ],
       story: [
         { label: "Why", paras: [
           "Schools rarely talk about feelings and relationships. Role-playing games offer something rare: a protected space to try, fail, feel, and then talk about it.",
-          "With HEART we wanted to give youth workers this tool, along with ways to use it safely. The goals: healthy relationships and no discrimination, stronger skills in emotional education, and a toolkit to use locally.",
+          "With HEART we wanted to put this tool in the hands of youth workers, along with ways to use it safely. We were after three things: healthy relationships free of discrimination, stronger skills in emotional education, a toolkit to use back home.",
         ] },
         { label: "The days", paras: [
-          "Workshops on emotional and relational education, non-violent communication, simulations, gamification in youth work. A reflection group every day.",
-          "We played first, with exercises like Birdbox and In your shoes. Only then did four international teams design their own games, in a single day. On the last day: evaluation and Youthpass certificates.",
+          "Workshops on emotional and relational education, non-violent communication, simulations, games designed for learning. A reflection group every day.",
+          "We played first, with exercises like Birdbox and In your shoes. Only then did four international teams invent their own games, in a single day. On the last day we took stock and handed out the Youthpass certificates, the European record of what each person learned.",
         ] },
         { label: "What remains", paras: [
-          "The toolkit “4 pieces of HEART”: five role-playing games, four by the partner teams and one by us, with the exercises and safety tools to run them. It is meant for anyone who facilitates groups of young people, no experience needed. Free, under a Creative Commons licence: browse or download it below.",
+          "What remains is the toolkit “4 pieces of HEART”: five role-playing games, four by the partner teams and one by us, with the exercises and safety tools to run them. It is meant for anyone who leads groups of young people, even for the first time. Free, under a Creative Commons licence: browse or download it below.",
         ] },
       ],
       localTitle: "With us in Viterbo",
@@ -126,30 +126,30 @@ export const en = {
       kind: "Youth exchange",
       lead: "What does what we eat have to do with the climate? We talked about it for six days in Celleno, with young people from six countries.",
       facts: [
-        { i: "sparkles", k: "What", v: "An Erasmus+ youth exchange on climate, sustainability and active citizenship, through nature, creativity and shared culture." },
+        { i: "sparkles", k: "What", v: "An Erasmus+ youth exchange on climate, sustainability and active citizenship: outdoors, with creativity and six cultures at the table." },
         { i: "map-pin", k: "Where", v: "Il Convento di Celleno (VT), Italy." },
         { i: "calendar", k: "When", v: "10–15 September 2026." },
-        { i: "users", k: "Who", v: "32 participants, young people aged 18–25 and team leaders, from Armenia, Belgium, Italy, Lithuania, Romania and Slovakia." },
-        { i: "lightbulb", k: "What came out of it", v: "In international teams, participants wrote and filmed short climate spots for their peers." },
+        { i: "users", k: "Who", v: "32 people: young people aged 18–25 and their team leaders, from Armenia, Belgium, Italy, Lithuania, Romania and Slovakia." },
+        { i: "lightbulb", k: "What came out of it", v: "Five short climate videos, written and filmed by international teams for people their own age." },
       ],
       story: [
         { label: "Why", paras: [
           "The food we choose weighs on the climate, and the climate changes what can be grown. In Celleno, among fields, woods and olive groves, you can see that link up close.",
-          "We wanted young people to understand climate change, its causes and their role in the ecological transition. And to practise critical thinking, creativity, leadership and problem-solving.",
+          "We wanted young people to understand climate change, its causes and what they can do about it. And to practise thinking for themselves, creating, leading a group and solving problems.",
         ] },
         { label: "The days", paras: [
-          "A check-in every morning, a reflection circle every evening. In between: non-formal workshops, nature-based activities, storytelling and Youthpass workshops on the eight key competences.",
-          "We mapped local biodiversity with iNaturalist, met an agronomist, cooked with a chef and went out on a boat on Lake Bolsena. Each national group hosted an intercultural evening, with food and dances from home.",
+          "A check-in every morning, a reflection circle every evening. In between: non-formal workshops, activities in nature, storytelling and Youthpass workshops on the eight European key competences.",
+          "We mapped local biodiversity with iNaturalist, met an agronomist, cooked with a chef and went out on a boat on Lake Bolsena. Each national group hosted an evening of food and dances from home.",
         ] },
         { label: "What remains", paras: [
-          "In the “Advertising Time” activity, each team wrote and filmed a climate spot for people their own age. The five videos competed at the exchange’s Oscar Night: watch them below, along with the photos.",
+          "In the “Advertising Time” activity, each team wrote and filmed a short climate video for people their own age. The five videos went head to head at the exchange’s “Oscar Night”: watch them below, with the photos.",
         ] },
       ],
       downloads: [
         { title: "Exchange infopack", lang: "en", text: "The pack sent to participants: objectives, programme, venue, costs and reimbursements.", label: "Download the infopack", meta: "PDF, 10 pages, 1.6 MB", href: "/documenti/FoT_infopack.pdf" },
       ],
       ente: "the Italian Youth Agency (AIG)",
-      videosTitle: "The climate spots",
+      videosTitle: "The climate videos",
       videosIntro: "The five videos by the international teams, filmed during “Advertising Time”.",
       videos: [
         { id: "xNXyjh0LbIE", title: "Green energy for better future", duration: "2:32" },
@@ -165,27 +165,27 @@ export const en = {
       name: "EDIT",
       kind: "Staff mobility",
       fullTitle: "Expanding Digital Innovation & Theatre for Education",
-      lead: "Digital innovation and theatre for adult education. Through 24 mobilities abroad we trained in new methods and brought them into our workshops.",
+      lead: "Digital tools and theatre for adult education. In 24 mobilities abroad we learned new methods and brought them home, into our workshops.",
       image: "/img/progetti/edit/copertina.webp",
       imageAlt: "The EDIT logo, its letters filled with yellow, blue, pink and green photos, next to four mobility photos tinted in the same colours: a rehearsal room in Berlin, the group in front of the Guggenheim in Bilbao, four people below the Acropolis and the map of Europe at Centro San Luis.",
       facts: [
-        { i: "sparkles", k: "What", v: "Courses and job shadowing on digital innovation, artificial intelligence and theatre in education." },
+        { i: "sparkles", k: "What", v: "Courses and job shadowing (working alongside the staff of a host organisation) on digital tools, artificial intelligence and theatre in education." },
         { i: "map-pin", k: "Where", v: "Czech Republic, Germany, Greece, Slovakia and Spain." },
         { i: "calendar", k: "When", v: "June 2025 – November 2026." },
-        { i: "users", k: "Who", v: "24 individual mobilities, in six flows." },
-        { i: "lightbulb", k: "What came out of it", v: "Gamification, digital tools and AI, Theatre of the Oppressed: they are now part of our digital literacy and theatre workshops." },
+        { i: "users", k: "Who", v: "24 individual mobilities, in six trips." },
+        { i: "lightbulb", k: "What came out of it", v: "Play as a method, digital tools and artificial intelligence, Theatre of the Oppressed: we now use them in our digital and theatre workshops." },
       ],
       story: [
         { label: "Why", paras: [
-          "We work from a mountain village in the province of Viterbo. International opportunities are scarce here, and Europe feels far away. Many of our adult learners live in rural areas, with few chances to travel.",
-          "When we asked them what they wanted to do, they said: digital courses and more theatre. EDIT, our first Erasmus+ application, grew from that: train our staff abroad and bring new methods home.",
+          "We work in Tuscia, among villages and countryside. Many of our adult learners rarely travel: we wanted to bring Europe closer to them.",
+          "When we asked what they wanted to do, they said: digital courses and more theatre. EDIT, our first Erasmus+ application, grew from that: train our staff abroad and bring new methods home.",
         ] },
         { label: "What we learned", paras: [
-          "Through structured courses and job shadowing with European organisations, we worked on two fronts. Digital: gamification and artificial intelligence in teaching. Theatre: Theatre of the Oppressed, to work with adults at risk of exclusion.",
+          "Through courses and job shadowing with European organisations we worked on two fronts. Digital: play as a method and artificial intelligence in teaching. Theatre: Theatre of the Oppressed, to work with adults who risk being left on the margins.",
           "We had already combined theatre and psychology with the Teatro Randagio company. EDIT gave us new tools to do it.",
         ] },
       ],
-      flowsTitle: "The six mobilities",
+      flowsTitle: "The six trips",
       flows: [
         { place: "Ružomberok", country: "Slovakia", type: "Course", dates: "19–24 November 2025", host: "LeanUP", topic: "Erasmus+ project management, accounting for associations and strategic development.", people: "3 people" },
         { place: "Berlin", country: "Germany", type: "Job shadowing", dates: "17–24 September 2026", host: "LAFT Berlin, the regional association of independent performing arts", topic: "Theatre of the Oppressed with the KURINGA method, dance theatre, improvisation, community theatre and senior theatre groups.", people: "7 people" },
@@ -196,9 +196,9 @@ export const en = {
       ],
       storyAfter: [
         { label: "What came next", paras: [
-          "Back home, those who had travelled told our staff and volunteers what they had seen and learned, in sharing sessions.",
-          "New workshops grew out of those sessions. Digital: gamification, digital tools and artificial intelligence. Theatre: Theatre of the Oppressed and community theatre.",
-          "EDIT also pushed us one step further. On 27 September 2026, with the project still running, we applied for the Erasmus+ accreditation in adult education (KA120-ADU): we want training abroad for our staff to become a regular activity.",
+          "Back home, those who had travelled told our staff and volunteers what they had seen and learned.",
+          "New workshops grew out of those sessions. Digital: play as a method, digital tools and artificial intelligence. Theatre: Theatre of the Oppressed and community theatre.",
+          "EDIT also pushed us one step further. On 27 September 2026, with the project still running, we applied for the Erasmus+ accreditation in adult education (KA120-ADU). We want setting off to learn to become a habit, not an exception.",
         ] },
       ],
       ente: "the Erasmus+ National Agency INDIRE",
@@ -225,7 +225,7 @@ export const en = {
       ["Fibonacci Wellness Hub", "Romania", "Fields of Tomorrow", "/img/partner/fibonacci-wellness-hub.png", "https://fibonacciwellnesshub.ro/"],
     ],
     localTitle: "In our region",
-    localText: "Who we have worked with in Tuscia and Lazio.",
+    localText: "The organisations we have worked with in Tuscia and Lazio.",
     localRows: [
       ["Comune di Viterbo (City of Viterbo)", "Viterbo", "", "/img/partner/comune-viterbo.png", "https://comune.viterbo.it/"],
       ["Regione Lazio (Lazio Region)", "Lazio", "", "/img/partner/regione-lazio.svg", "https://www.regione.lazio.it/"],
@@ -255,7 +255,7 @@ export const en = {
       { icon: "leaf", b: "Climate and environment", t: "People and nature, concrete action on climate." },
       { icon: "users", b: "Inclusion", t: "Young people with fewer opportunities, especially in rural areas." },
       { icon: "landmark", b: "Cultural heritage", t: "Making the heritage of Tuscia known." },
-      { icon: "lightbulb", b: "Digital skills", t: "Responsible artificial intelligence, defences against disinformation." },
+      { icon: "lightbulb", b: "Digital skills", t: "Artificial intelligence used with judgement, defences against disinformation." },
     ],
     offerLabel: "What we can do",
     offer: [
@@ -269,16 +269,16 @@ export const en = {
     platform: "Page on the Erasmus+ platform",
     contactLabel: "Contact",
     contact: "Send us the idea, action and deadline. We reply within a few days.",
-    pif: "PIF and application documents on request.",
+    pif: "The PIF (Partner Identification Form) and other application documents, on request.",
   },
   join: {
     title: "Get involved",
-    lead: "No experience needed. Just curiosity.",
+    lead: "We are looking for travel companions. No experience needed: we learn the rules together. Bring your curiosity, and a story to share.",
     waysLabel: "Ways to take part",
     ways: [
-      { icon: "globe", b: "European projects", t: "Youth exchanges (ages 13–30, each project sets its own range), training and staff mobility." },
-      { icon: "map-pin", b: "Local activities", t: "Workshops and evenings in Tuscia, open to everyone." },
-      { icon: "heart-handshake", b: "Members and volunteers", t: "Join as a member or volunteer with us." },
+      { icon: "globe", b: "European projects", t: "Youth exchanges (ages 13 to 30: each call gives the exact range), training courses and staff mobility." },
+      { icon: "map-pin", b: "Local activities", t: "Workshops and evenings in Tuscia, open to anyone." },
+      { icon: "heart-handshake", b: "Members and volunteers", t: "Join the association, or give us a hand as a volunteer." },
       { icon: "building", b: "Partner organisations", t: "We design projects with organisations across Europe." },
     ],
     costLabel: "How much does it cost?",
@@ -291,17 +291,17 @@ export const en = {
     ],
     costNote: "To get the reimbursement and the Youthpass, you must attend at least 80% of activities.",
     openLabel: "Open opportunities",
-    openEmpty: "No open calls right now. New ones go out in the news and on social media.",
+    openEmpty: "No open calls right now. You will find the next ones in the news and on our channels.",
     openDeadline: "Apply by",
     openApply: "Apply",
     openAge: "Age",
     openPlaces: "Places",
     stepsLabel: "How it works",
     steps: [
-      { t: "Find a call.", d: "We publish them in the news and on Instagram." },
+      { t: "Find a call.", d: "We publish them in the news and on our channels." },
       { t: "Apply.", d: "Fill in the form linked in the call." },
-      { t: "Go.", d: "Workshops, group reflection, intercultural evenings." },
-      { t: "Bring it back.", d: "Get your Youthpass and share what you learned." },
+      { t: "Go.", d: "Workshops, group reflection, evenings with people from all over Europe." },
+      { t: "Come back.", d: "Get your Youthpass, the European record of what you learned, and bring it all home." },
     ],
     safetyLabel: "Safety",
     safety: "You need valid health insurance, such as the European Health Insurance Card. Every project starts with a safety briefing, with emergency contacts and local medical facilities.",
@@ -319,7 +319,7 @@ export const en = {
   },
   support: {
     title: "Support us",
-    lead: "Two simple ways to help.",
+    lead: "Two ways to help us build this place.",
     jump5: "Give your 5×1000",
     jumpDonate: "Make a donation",
     fiveLabel: "Your 5×1000 to ItaKA",
@@ -376,6 +376,8 @@ export const en = {
     items: [
       { i: "mail", k: "Email", v: "ciao@itaka.space", href: "mailto:ciao@itaka.space" },
       { i: "at-sign", k: "Instagram", v: "@itaka_aps", href: "https://instagram.com/itaka_aps" },
+      { i: "youtube", k: "YouTube", v: "@itaka_aps", href: "https://www.youtube.com/@itaka_aps" },
+      { i: "facebook", k: "Facebook", v: "Our page", href: "https://www.facebook.com/profile.php?id=61597223555196" },
       { i: "map-pin", k: "Registered office", v: "Strada Canepina Soriano 18, 01030 Canepina (VT), Italy" },
     ],
   },
@@ -395,7 +397,7 @@ export const en = {
   },
   news: {
     title: "News",
-    intro: "Open calls, stories from our projects, local events.",
+    intro: "Open calls, stories from our projects, events in Tuscia.",
     empty: "No news yet.",
     otherLang: "Italian only",
     by: "by",
