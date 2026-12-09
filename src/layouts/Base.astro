@@ -149,10 +149,12 @@ const altUrl = new URL(alternate, Astro.site);
           window.addEventListener('resize', layout);
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
           layout();
-          // Rullino di foto dentro le lettere: una volta per sessione, solo a inizio pagina, mai con il risparmio dati.
+          // Rullino di foto dentro le lettere: all'inizio le lettere sono ingrandite e le foto si riconoscono;
+          // il logotipo torna alla misura normale in 2,6 secondi e il ritmo accelera (da circa 3 foto al secondo a 12),
+          // così l'area che cambia in fretta resta piccola. Una volta per sessione, solo a inizio pagina, mai con il risparmio dati.
           (function () {
-            var g = big.querySelector('.intro-reel'), img = g && g.querySelector('image');
-            if (!g || !img) return;
+            var g = big.querySelector('.intro-reel'), img = g && g.querySelector('image'), svg = big.querySelector('svg');
+            if (!g || !img || !svg) return;
             var list = [];
             try { list = JSON.parse(g.getAttribute('data-reel') || '[]'); } catch (err) {}
             var c = navigator.connection || {};
@@ -161,28 +163,44 @@ const altUrl = new URL(alternate, Astro.site);
             if (!list.length || seen || c.saveData || /2g/.test(c.effectiveType || '') || window.scrollY > 10) return;
             try { sessionStorage.setItem('itaka-reel', '1'); } catch (err) {}
             for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = list[i]; list[i] = list[j]; list[j] = tmp; }
-            list = list.slice(0, 24);
-            var ready = [], started = false, stopped = false;
+            list = list.slice(0, 20);
+            var S0 = Math.max(2.2, Math.min(7, (window.innerHeight * 0.62) / (bw * 155 / 660)));
+            var ready = [], started = false, stopped = false, raf = 0, hold = 700, dur = 2600, t0 = 0;
+            var easeIO = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+            root.classList.add('reel-on');
+            svg.style.transformOrigin = '50% 50%';
+            svg.style.transform = 'scale(' + S0 + ')';
             function stop() {
               if (stopped) return; stopped = true;
+              cancelAnimationFrame(raf);
+              svg.style.transition = 'transform 0.45s ease';
+              svg.style.transform = 'scale(1)';
               g.classList.add('is-gone');
-              setTimeout(function () { g.style.display = 'none'; }, 800);
+              setTimeout(function () { svg.style.transition = ''; svg.style.transform = ''; root.classList.remove('reel-on'); g.style.display = 'none'; }, 800);
             }
             function show(url) { img.setAttribute('href', url); img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url); }
+            function zoom(now) {
+              var p = clamp((now - t0 - hold) / dur);
+              svg.style.transform = 'scale(' + (S0 + (1 - S0) * easeIO(p)).toFixed(4) + ')';
+              if (p < 1 && !stopped) raf = requestAnimationFrame(zoom);
+            }
             function run() {
               if (started || stopped) return; started = true;
               var k = 0;
+              t0 = performance.now();
               g.classList.add('is-on');
+              raf = requestAnimationFrame(zoom);
               (function next() {
                 if (stopped) return;
-                if (k >= ready.length) { stop(); return; }
-                show(ready[k++]);
-                setTimeout(next, 90);
+                var el = performance.now() - t0;
+                if (el > hold + dur + 150) { stop(); return; }
+                if (k < ready.length) show(ready[k++]);
+                setTimeout(next, Math.round(340 - 260 * clamp((el - hold) / dur)));
               })();
             }
             list.forEach(function (url) {
               var im = new Image();
-              im.onload = function () { ready.push(url); if (ready.length >= 16) run(); };
+              im.onload = function () { ready.push(url); if (ready.length >= 12) run(); };
               im.src = url;
             });
             setTimeout(function () { if (ready.length >= 6) run(); else stop(); }, 1800);

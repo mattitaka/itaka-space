@@ -38,6 +38,8 @@
 .intro-on .intro-logo { display: block; position: fixed; top: 0; left: 0; z-index: 35; color: var(--ink); transform-origin: 0 0; pointer-events: none; will-change: transform; }
 .intro-on .intro-logo svg { width: 100%; height: auto; }
 .intro-on.intro-done .intro-logo { visibility: hidden; }
+.reel-on .intro-logo { z-index: 25; }
+.intro-on .intro-logo svg { overflow: visible; }
 .intro-reel { opacity: 0; transition: opacity 0.7s ease; }
 .intro-reel.is-on { opacity: 1; }
 .intro-reel.is-on.is-gone { opacity: 0; }
