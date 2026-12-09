@@ -38,6 +38,9 @@
 .intro-on .intro-logo { display: block; position: fixed; top: 0; left: 0; z-index: 35; color: var(--ink); transform-origin: 0 0; pointer-events: none; will-change: transform; }
 .intro-on .intro-logo svg { width: 100%; height: auto; }
 .intro-on.intro-done .intro-logo { visibility: hidden; }
+.intro-reel { opacity: 0; transition: opacity 0.7s ease; }
+.intro-reel.is-on { opacity: 1; }
+.intro-reel.is-on.is-gone { opacity: 0; }
 .intro-on .intro-cue { display: grid; place-items: center; position: fixed; left: 50%; bottom: 1.25rem; width: 3.25rem; height: 3.25rem; margin-left: -1.625rem; padding: 0; border: var(--stroke) solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; z-index: 20; animation: cue-bob 1.8s ease-in-out infinite; }
 .intro-on .intro-cue span { width: 0.75rem; height: 0.75rem; margin-top: -0.35rem; border-right: var(--stroke) solid currentColor; border-bottom: var(--stroke) solid currentColor; transform: rotate(45deg); }
 .intro-on .intro-cue:hover, .intro-on .intro-cue:focus-visible { background: var(--ink); color: var(--paper); animation-play-state: paused; }

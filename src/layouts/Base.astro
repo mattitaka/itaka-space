@@ -4,7 +4,7 @@ import '../styles/global.css';
 import '../styles/extra.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Logo from '../components/Logo.astro';
+import logoPath from '../components/logo-path.txt?raw';
 import { ui, nav, type Lang, type RouteKey } from '../i18n/ui';
 import { t } from '../data';
 import { DRAFT, SOCIAL, GOATCOUNTER } from '../site';
@@ -12,6 +12,12 @@ import { DRAFT, SOCIAL, GOATCOUNTER } from '../site';
 interface Props { lang: Lang; title?: string; description?: string; current?: RouteKey; alternate: string; intro?: boolean; theme?: string }
 const { lang, title, description, current, alternate, intro = false, theme } = Astro.props;
 const s = ui[lang];
+// Introduzione della home: le foto di tutte le gallerie passano veloci dentro le lettere del logotipo, poi svaniscono.
+// Le immagini sono ritagli larghi e leggeri in public/img/reel (stesso nome dei file delle gallerie).
+const reel: string[] = intro
+  ? Object.values(import.meta.glob<{ src: string }[]>('../data/gallerie/*.json', { eager: true, import: 'default' }))
+      .flat().map((g) => g.src.replace(/^\/img\/progetti\/[^/]+\/galleria\//, '/img/reel/'))
+  : [];
 const fullTitle = title ? `${title} · ItaKA APS` : `ItaKA APS · ${t(lang).home.title.replace(/\.$/, '')}`;
 const ogImage = new URL('/og.png?v=2', Astro.site);
 const orgLd = {
@@ -85,7 +91,13 @@ const altUrl = new URL(alternate, Astro.site);
     {intro && (
       <>
         <div class="intro-space" aria-hidden="true"></div>
-        <div class="intro-logo" data-intro-logo aria-hidden="true"><Logo title="ITAKA" /></div>
+        <div class="intro-logo" data-intro-logo aria-hidden="true">
+          <svg viewBox="0 0 660 155" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs><clipPath id="intro-letters"><path d={logoPath.trim()} /></clipPath></defs>
+            <path d={logoPath.trim()} fill="currentColor" />
+            <g class="intro-reel" clip-path="url(#intro-letters)" data-reel={JSON.stringify(reel)}><image x="0" y="0" width="660" height="155" preserveAspectRatio="xMidYMid slice" /></g>
+          </svg>
+        </div>
         <button type="button" class="intro-cue" data-intro-cue aria-label={lang === 'it' ? 'Scorri per continuare' : 'Scroll to continue'} title={lang === 'it' ? 'Scorri per continuare' : 'Scroll to continue'}><span aria-hidden="true"></span></button>
       </>
     )}
@@ -137,6 +149,45 @@ const altUrl = new URL(alternate, Astro.site);
           window.addEventListener('resize', layout);
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
           layout();
+          // Rullino di foto dentro le lettere: una volta per sessione, solo a inizio pagina, mai con il risparmio dati.
+          (function () {
+            var g = big.querySelector('.intro-reel'), img = g && g.querySelector('image');
+            if (!g || !img) return;
+            var list = [];
+            try { list = JSON.parse(g.getAttribute('data-reel') || '[]'); } catch (err) {}
+            var c = navigator.connection || {};
+            var seen = false;
+            try { seen = sessionStorage.getItem('itaka-reel') === '1'; } catch (err) {}
+            if (!list.length || seen || c.saveData || /2g/.test(c.effectiveType || '') || window.scrollY > 10) return;
+            try { sessionStorage.setItem('itaka-reel', '1'); } catch (err) {}
+            for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = list[i]; list[i] = list[j]; list[j] = tmp; }
+            list = list.slice(0, 24);
+            var ready = [], started = false, stopped = false;
+            function stop() {
+              if (stopped) return; stopped = true;
+              g.classList.add('is-gone');
+              setTimeout(function () { g.style.display = 'none'; }, 800);
+            }
+            function show(url) { img.setAttribute('href', url); img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url); }
+            function run() {
+              if (started || stopped) return; started = true;
+              var k = 0;
+              g.classList.add('is-on');
+              (function next() {
+                if (stopped) return;
+                if (k >= ready.length) { stop(); return; }
+                show(ready[k++]);
+                setTimeout(next, 90);
+              })();
+            }
+            list.forEach(function (url) {
+              var im = new Image();
+              im.onload = function () { ready.push(url); if (ready.length >= 16) run(); };
+              im.src = url;
+            });
+            setTimeout(function () { if (ready.length >= 6) run(); else stop(); }, 1800);
+            window.addEventListener('scroll', function () { if (window.scrollY > 10) stop(); }, { passive: true });
+          })();
         })();
       </script>
     )}
