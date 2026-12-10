@@ -18,6 +18,15 @@ const reel: string[] = intro
   ? Object.values(import.meta.glob<{ src: string }[]>('../data/gallerie/*.json', { eager: true, import: 'default' }))
       .flat().map((g) => g.src.replace(/^\/img\/progetti\/[^/]+\/galleria\//, '/img/reel/'))
   : [];
+// Le lettere del logotipo (sottopercorsi del path, unità del viewBox 660 × 155): I, T, A (con il buco), K, A (con il buco).
+const sub = logoPath.trim().match(/M[^M]*/g) ?? [];
+const letters = [
+  { d: sub[0], x: 0, y: 3, w: 21, h: 149 },
+  { d: sub[1], x: 49, y: 3, w: 127, h: 149 },
+  { d: (sub[2] ?? '') + (sub[3] ?? ''), x: 181, y: 0, w: 152, h: 152 },
+  { d: sub[4], x: 361, y: 3, w: 131, h: 149 },
+  { d: (sub[5] ?? '') + (sub[6] ?? ''), x: 508, y: 0, w: 152, h: 152 },
+];
 const fullTitle = title ? `${title} · ItaKA APS` : `ItaKA APS · ${t(lang).home.title.replace(/\.$/, '')}`;
 const ogImage = new URL('/og.png?v=2', Astro.site);
 const orgLd = {
@@ -93,9 +102,9 @@ const altUrl = new URL(alternate, Astro.site);
         <div class="intro-space" aria-hidden="true"></div>
         <div class="intro-logo" data-intro-logo aria-hidden="true">
           <svg viewBox="0 0 660 155" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <defs><clipPath id="intro-letters"><path d={logoPath.trim()} /></clipPath></defs>
+            <defs>{letters.map((l, i) => <clipPath id={`intro-l${i}`}><path d={l.d} clip-rule="evenodd" /></clipPath>)}</defs>
             <path d={logoPath.trim()} fill="currentColor" />
-            <g class="intro-reel" clip-path="url(#intro-letters)" data-reel={JSON.stringify(reel)}><image x="0" y="0" width="660" height="155" preserveAspectRatio="xMidYMid slice" /></g>
+            <g class="intro-reel" data-reel={JSON.stringify(reel)}>{letters.map((l, i) => <image data-letter={i} clip-path={`url(#intro-l${i})`} x={l.x} y={l.y} width={l.w} height={l.h} preserveAspectRatio="xMidYMid slice" />)}</g>
           </svg>
         </div>
         <button type="button" class="intro-cue" data-intro-cue aria-label={lang === 'it' ? 'Scorri per continuare' : 'Scroll to continue'} title={lang === 'it' ? 'Scorri per continuare' : 'Scroll to continue'}><span aria-hidden="true"></span></button>
@@ -149,13 +158,14 @@ const altUrl = new URL(alternate, Astro.site);
           window.addEventListener('resize', layout);
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
           layout();
-          // Rullino di foto dentro le lettere: si parte con lo zoom sulle lettere KA, poi il logotipo si allontana
-          // e da sinistra entrano A, T e I, fino alla misura normale in circa 10 secondi; il ritmo accelera (da circa 3 foto al secondo a 8),
-          // così l'area che cambia in fretta resta piccola. Riparte ogni volta che si torna in cima alla home,
+          // Rullino di foto dentro le lettere: ogni lettera ha la sua foto, che cambia con un ritmo suo.
+          // Si parte con lo zoom sulle lettere ITA, poi il logotipo si allontana e da destra entrano K e A,
+          // fino alla misura normale in circa 10 secondi; i ritmi accelerano mentre le lettere rimpiccioliscono. Riparte ogni volta che si torna in cima alla home,
           // con foto sempre nuove finché non sono passate tutte. Mai con il risparmio dati.
           (function () {
-            var g = big.querySelector('.intro-reel'), img = g && g.querySelector('image'), svg = big.querySelector('svg');
-            if (!g || !img || !svg) return;
+            var g = big.querySelector('.intro-reel'), svg = big.querySelector('svg');
+            var imgs = g ? Array.prototype.slice.call(g.querySelectorAll('image[data-letter]')) : [];
+            if (!g || !imgs.length || !svg) return;
             var list = [];
             try { list = JSON.parse(g.getAttribute('data-reel') || '[]'); } catch (err) {}
             var c = navigator.connection || {};
@@ -174,10 +184,12 @@ const altUrl = new URL(alternate, Astro.site);
             }
             var token = 0, active = false, raf = 0, away = false, back = 0;
             var hold = 1500, dur = 8000;
-            // posizione delle lettere KA nel logotipo (unità del viewBox 660 × 155): da x 361 a x 660, centro a x 510,5
-            var KA_W = 299, KA_C = 510.5 / 660;
+            // posizione delle lettere ITA nel logotipo (unità del viewBox 660 × 155): da x 0 a x 333, centro a x 166,5
+            var ZW = 333, ZC = 166.5 / 660;
+            // ritmo di base di ogni lettera, in millisecondi (I, T, A, K, A): diversi, così non cambiano mai insieme
+            var PERIOD = [900, 610, 470, 700, 540];
             function place(s, tx) { svg.style.transform = 'translate(' + tx.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')'; }
-            function show(url) { img.setAttribute('href', url); img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url); }
+            function show(im, url) { im.setAttribute('href', url); im.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url); }
             function stop() {
               if (!active) return; active = false;
               var my = ++token;
@@ -191,12 +203,12 @@ const altUrl = new URL(alternate, Astro.site);
               var my = ++token; active = true;
               cancelAnimationFrame(raf);
               var urls = batch(40), ready = [], started = false;
-              // ingrandimento che fa stare KA nello schermo (90% della larghezza, 70% dell'altezza libera)
-              var S0 = Math.max(1.6, Math.min((window.innerWidth * 0.9) / (bw * KA_W / 660), ((window.innerHeight - H) * 0.7) / (bw * 155 / 660)));
-              var tx0 = (0.5 - KA_C) * bw;
+              // ingrandimento che fa stare ITA nello schermo (90% della larghezza, 70% dell'altezza libera)
+              var S0 = Math.max(1.6, Math.min((window.innerWidth * 0.9) / (bw * ZW / 660), ((window.innerHeight - H) * 0.7) / (bw * 155 / 660)));
+              var tx0 = (0.5 - ZC) * bw;
               g.classList.remove('is-on', 'is-gone');
               root.classList.add('reel-on');
-              svg.style.transformOrigin = (KA_C * 100).toFixed(2) + '% 50%';
+              svg.style.transformOrigin = (ZC * 100).toFixed(2) + '% 50%';
               svg.style.transition = soft ? 'transform 0.45s ease' : '';
               place(S0, tx0);
               function zoom(t0) {
@@ -209,24 +221,29 @@ const altUrl = new URL(alternate, Astro.site);
               }
               function run() {
                 if (started || my !== token) return; started = true;
-                var k = 0, t0 = performance.now();
+                var t0 = performance.now();
                 svg.style.transition = '';
                 g.classList.add('is-on');
                 raf = requestAnimationFrame(zoom(t0));
-                (function next() {
-                  if (my !== token) return;
-                  var el = performance.now() - t0;
-                  if (el > hold + dur + 150) { stop(); return; }
-                  if (k < ready.length) show(ready[k++]);
-                  setTimeout(next, Math.round(340 - 220 * clamp((el - hold) / dur)));
-                })();
+                // ogni lettera scorre le sue foto (una su cinque delle pronte), con il suo ritmo
+                imgs.forEach(function (im, li) {
+                  var k = 0;
+                  (function next() {
+                    if (my !== token) return;
+                    var el = performance.now() - t0;
+                    if (el > hold + dur + 150) { if (li === 0) stop(); return; }
+                    var mine = ready.filter(function (_, n) { return n % imgs.length === li; });
+                    if (mine.length) show(im, mine[k++ % mine.length]);
+                    setTimeout(next, Math.round(PERIOD[li % PERIOD.length] * (1 - 0.45 * clamp((el - hold) / dur))));
+                  })();
+                });
               }
               urls.forEach(function (url) {
                 var im = new Image();
-                im.onload = function () { if (my !== token) return; ready.push(url); if (ready.length >= 12) setTimeout(run, soft ? 450 : 0); };
+                im.onload = function () { if (my !== token) return; ready.push(url); if (ready.length >= 15) setTimeout(run, soft ? 450 : 0); };
                 im.src = url;
               });
-              setTimeout(function () { if (my !== token || started) return; if (ready.length >= 6) run(); else stop(); }, 1800);
+              setTimeout(function () { if (my !== token || started) return; if (ready.length >= imgs.length) run(); else stop(); }, 1800);
             }
             // si ferma appena si scorre; riparte quando si torna in cima e ci si resta un attimo
             window.addEventListener('scroll', function () {

@@ -280,3 +280,42 @@ html.lb-open { overflow: hidden; }
 .flipbook:fullscreen .fb-page { max-height: calc(100svh - 9rem); }
 .flipbook:fullscreen figcaption, .flipbook:fullscreen a { color: #c4c6cc; }
 .flipbook [hidden] { display: none !important; }
+
+/* ===== Griglia a 6 colonne (dicembre 2026) =====
+   Ogni sezione è una griglia di 6 colonne: i titoli ne prendono 4, i testi 4, le schede 2 o 3.
+   Schede: di norma 3 per riga (2 colonne l'una); quando l'ultima riga resterebbe incompleta,
+   le ultime due o quattro schede passano a 2 per riga (3 colonne l'una). Sul telefono sempre 2 per riga. */
+.section { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2rem); }
+.section > * { grid-column: 1 / -1; min-width: 0; }
+.section > .heading, .section > .prose, .section > .lead { grid-column: 1 / span 4; }
+.section > .blocks, .section > .keyfacts, .section > .people, .section > .cards, .section > .flows, .section > .steps, .yt-grid, .partners {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem); max-width: none;
+}
+.section > .blocks > *, .section > .keyfacts > *, .section > .people > *, .section > .cards > *, .section > .flows > *, .section > .steps > *, .yt-grid > *, .partners > * { grid-column: span 2; min-width: 0; }
+@media (min-width: 761px) {
+  :is(.section > .blocks, .section > .keyfacts, .section > .people, .section > .cards, .section > .flows, .section > .steps, .yt-grid, .partners) > :nth-child(3n+1):nth-last-child(2),
+  :is(.section > .blocks, .section > .keyfacts, .section > .people, .section > .cards, .section > .flows, .section > .steps, .yt-grid, .partners) > :nth-child(3n+1):nth-last-child(2) + *,
+  :is(.section > .blocks, .section > .keyfacts, .section > .people, .section > .cards, .section > .flows, .section > .steps, .yt-grid, .partners) > :nth-child(3n+1):nth-last-child(4),
+  :is(.section > .blocks, .section > .keyfacts, .section > .people, .section > .cards, .section > .flows, .section > .steps, .yt-grid, .partners) > :nth-child(3n+1):nth-last-child(4) ~ *,
+  :is(.section > .blocks, .section > .keyfacts, .section > .people, .section > .cards, .section > .flows, .section > .steps, .yt-grid, .partners) > :only-child { grid-column: span 3; }
+}
+@media (max-width: 760px) {
+  .section > .heading, .section > .prose, .section > .lead { grid-column: 1 / -1; }
+  :is(.section > .blocks, .section > .keyfacts, .section > .people, .section > .cards, .section > .flows, .section > .steps, .yt-grid, .partners) > * { grid-column: span 3; }
+  .keyfacts > div { padding-right: 0.5rem; }
+  .keyfacts > div, .block { grid-template-columns: 1fr; }
+}
+.section > .keyfacts { gap: 0 clamp(1rem, 2.5vw, 2rem); }
+
+/* Titoli delle sezioni come slogan: Inter al peso massimo, maiuscolo, lettere strette e righe serrate */
+.section > .heading {
+  font-weight: 900;
+  font-size: clamp(2.5rem, 1rem + 4.6vw, 5.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+.section > .heading::after { width: 4.5rem; height: 8px; margin-top: clamp(0.9rem, 2vw, 1.4rem); }

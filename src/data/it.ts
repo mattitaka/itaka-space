@@ -74,7 +74,7 @@ export const it = {
       fullTitle: "Holistic Education and Role-playing for Affective and Relational Training",
       image: "/img/progetti/heart.jpg",
       imageAlt: "Illustrazione: un gruppo di persone attorno a un tavolo gioca di ruolo con dadi, schede e maschere teatrali.",
-      kind: "Formazione per operatori giovanili",
+      kind: "KA153 · Formazione per operatori giovanili",
       lead: "Il gioco può aiutare i giovani a parlare di relazioni, emozioni, identità e corpo? Per sei giorni ce lo siamo chiesti con operatrici e operatori giovanili di cinque paesi.",
       facts: [
         { i: "sparkles", k: "Cosa", v: "Un corso sull’educazione affettiva e relazionale con i giochi di ruolo narrativi." },
@@ -124,7 +124,7 @@ export const it = {
       coverVideo: "/img/progetti/fot/copertina.mp4",
       coverPoster: "/img/progetti/fot/copertina.webp",
       coverAlt: "Video: i partecipanti di Fields of Tomorrow con le magliette ItaKA si mettono in posa per la foto di gruppo sotto un loggiato.",
-      kind: "Scambio giovanile",
+      kind: "KA152 · Scambio giovanile",
       lead: "Cosa c’entra quello che mangiamo con il clima? Ne abbiamo parlato sei giorni a Celleno, con giovani da sei paesi.",
       facts: [
         { i: "sparkles", k: "Cosa", v: "Uno scambio giovanile Erasmus+ su clima, sostenibilità e cittadinanza attiva: all’aperto, con la creatività e sei culture a tavola." },
@@ -164,7 +164,7 @@ export const it = {
     },
     edit: {
       name: "EDIT",
-      kind: "Mobilità dello staff",
+      kind: "KA122 · Mobilità dello staff",
       fullTitle: "Expanding Digital Innovation & Theatre for Education",
       lead: "Digitale e teatro per l’educazione degli adulti. In 24 mobilità all’estero abbiamo imparato metodi nuovi e li abbiamo portati a casa, nei nostri laboratori.",
       image: "/img/progetti/edit/copertina.webp",

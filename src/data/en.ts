@@ -74,7 +74,7 @@ export const en = {
       fullTitle: "Holistic Education and Role-playing for Affective and Relational Training",
       image: "/img/progetti/heart.jpg",
       imageAlt: "Illustration: a group of people around a table playing a role-playing game with dice, character sheets and theatre masks.",
-      kind: "Training for youth workers",
+      kind: "KA153 · Training for youth workers",
       lead: "Can play help young people talk about relationships, emotions, identity and the body? For six days we explored that question with youth workers from five countries.",
       facts: [
         { i: "sparkles", k: "What", v: "A course on affective and relational education through narrative role-playing games." },
@@ -123,7 +123,7 @@ export const en = {
       coverVideo: "/img/progetti/fot/copertina.mp4",
       coverPoster: "/img/progetti/fot/copertina.webp",
       coverAlt: "Video: the Fields of Tomorrow participants in ItaKA T-shirts gathering for the group photo under an arcade.",
-      kind: "Youth exchange",
+      kind: "KA152 · Youth exchange",
       lead: "What does what we eat have to do with the climate? We talked about it for six days in Celleno, with young people from six countries.",
       facts: [
         { i: "sparkles", k: "What", v: "An Erasmus+ youth exchange on climate, sustainability and active citizenship: outdoors, with creativity and six cultures at the table." },
@@ -163,7 +163,7 @@ export const en = {
     },
     edit: {
       name: "EDIT",
-      kind: "Staff mobility",
+      kind: "KA122 · Staff mobility",
       fullTitle: "Expanding Digital Innovation & Theatre for Education",
       lead: "Digital tools and theatre for adult education. In 24 mobilities abroad we learned new methods and brought them home, into our workshops.",
       image: "/img/progetti/edit/copertina.webp",
