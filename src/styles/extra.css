@@ -306,16 +306,3 @@ html.lb-open { overflow: hidden; }
   .keyfacts > div, .block { grid-template-columns: 1fr; }
 }
 .section > .keyfacts { gap: 0 clamp(1rem, 2.5vw, 2rem); }
-
-/* Titoli delle sezioni come slogan: Inter al peso massimo, maiuscolo, lettere strette e righe serrate */
-.section > .heading {
-  font-weight: 900;
-  font-size: clamp(2.5rem, 1rem + 4.6vw, 5.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  hyphens: manual;
-  overflow-wrap: break-word;
-}
-.section > .heading::after { width: 4.5rem; height: 8px; margin-top: clamp(0.9rem, 2vw, 1.4rem); }
